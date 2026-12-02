@@ -127,7 +127,7 @@ export function SiteFooter() {
       </div>
       <div className="site-footer__bottom">
         <p>© 2026 Chuks Etuka Consulting</p>
-        <nav aria-label="Legal information"><span>Accessibility statement</span><Link href="/privacy">Privacy</Link><Link href="/cookies">Cookies</Link></nav>
+        <nav aria-label="Legal information"><Link href="/accessibility">Accessibility statement</Link><Link href="/privacy">Privacy</Link><Link href="/cookies">Cookies</Link></nav>
       </div>
     </footer>
   )

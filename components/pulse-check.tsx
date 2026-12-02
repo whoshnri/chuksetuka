@@ -370,6 +370,8 @@ export function PulseCheck() {
   const [emailConsent, setEmailConsent] = useState(false);
   const [emailSubmitting, setEmailSubmitting] = useState(false);
   const [emailError, setEmailError] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+  const [showEmailModal, setShowEmailModal] = useState(false);
   const [urlStateReady, setUrlStateReady] = useState(false);
   const flowHeadingRef = useRef<HTMLHeadingElement>(null);
 
@@ -390,7 +392,10 @@ export function PulseCheck() {
     }
 
     const savedEmail = window.sessionStorage.getItem("pulse-check-email");
-    if (savedEmail) setEmail(savedEmail);
+    if (savedEmail) {
+      setEmail(savedEmail);
+      setSubscribed(true);
+    }
 
     if (
       Number.isInteger(savedStep) &&
@@ -405,13 +410,10 @@ export function PulseCheck() {
       savedStage === "email-gate" ||
       savedStage === "preparing"
     ) {
-      // A refresh during the brief loading state should land on the email gate.
       setResultsStage(
-        savedStage === "ready" && !savedEmail
+        savedStage === "preparing"
           ? "email-gate"
-          : savedStage === "preparing"
-            ? "email-gate"
-            : savedStage,
+          : (savedStage as "ready" | "email-gate"),
       );
       setStep(questions.length);
     }
@@ -495,7 +497,7 @@ export function PulseCheck() {
     setStep(-1);
   }
 
-  async function unlockResults(event: FormEvent<HTMLFormElement>) {
+  async function handleSubscribe(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (emailSubmitting) return;
     setEmailSubmitting(true);
@@ -517,7 +519,12 @@ export function PulseCheck() {
         return;
       }
       window.sessionStorage.setItem("pulse-check-email", email.trim().toLowerCase());
-      setResultsStage("ready");
+      setSubscribed(true);
+      if (resultsStage === "email-gate") setResultsStage("ready");
+      if (showEmailModal) {
+        setShowEmailModal(false);
+        window.setTimeout(() => emailResults(), 150);
+      }
     } catch {
       setEmailError("Signup is temporarily unavailable. Please try again.");
     } finally {
@@ -809,7 +816,8 @@ export function PulseCheck() {
             <p className="m-0 max-w-2xl text-base leading-7 text-white/90">
               Answer honestly. There are no perfect scores and no judgement.
               You’ll get an instant snapshot across leadership, recruitment,
-              accessibility, culture and measurement.
+              accessibility, culture and measurement. You can optionally sign
+              up for follow-up guidance by email.
             </p>
             <Button
               size="lg"
@@ -975,14 +983,13 @@ export function PulseCheck() {
     return (
       <section className="mx-auto flex w-full max-w-2xl flex-col gap-6">
         <h1 className="m-0 font-[var(--font-heading)] text-4xl font-semibold leading-tight tracking-[-.035em] text-[#171514] sm:text-5xl">
-          Your assessment insights are ready.
+          Your results are ready.
         </h1>
         <p className="m-0 max-w-xl text-base leading-7 text-[#555d5c]">
-          Enter your email to unlock your personalised insights. We’ll add you
-          to the Pulse Check email group for related follow-up; your score and
-          breakdown will appear here to view or download.
+          Sign up to receive practical follow-up guidance by email, or skip
+          straight to your results.
         </p>
-        <form onSubmit={unlockResults} className="flex flex-col gap-4">
+        <form onSubmit={handleSubscribe} className="flex flex-col gap-4">
           <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden" />
           <input
             id="pulse-email"
@@ -1014,7 +1021,7 @@ export function PulseCheck() {
             disabled={emailSubmitting}
             className="!rounded-lg w-fit cursor-pointer fancy-button"
           >
-            {emailSubmitting ? "Adding you…" : "Show my results"} <ArrowRight data-icon="inline-end" />
+            {emailSubmitting ? "Adding you…" : "Sign up and show my results"} <ArrowRight data-icon="inline-end" />
           </Button>
           {emailError && <p role="alert" className="m-0 text-sm text-red-700">{emailError}</p>}
           <p className="m-0 text-xs leading-5 text-[#626a69]">
@@ -1023,16 +1030,27 @@ export function PulseCheck() {
             to your report.
           </p>
         </form>
-        <button
-          type="button"
-          onClick={() => {
-            setResultsStage("idle");
-            setStep(questions.length - 1);
-          }}
-          className="w-fit bg-transparent p-0 text-sm font-semibold text-brand-action hover:underline hover:underline-offset-4"
-        >
-          Back to my last answer
-        </button>
+        <div className="flex flex-col items-center gap-3 border-t border-[#e2e8e7] pt-5">
+          <Button
+            type="button"
+            variant="outline"
+            size="lg"
+            onClick={() => setResultsStage("ready")}
+            className="!rounded-lg cursor-pointer"
+          >
+            Skip, show my results without signing up
+          </Button>
+          <button
+            type="button"
+            onClick={() => {
+              setResultsStage("idle");
+              setStep(questions.length - 1);
+            }}
+            className="bg-transparent p-0 text-sm text-[#626a69] hover:underline hover:underline-offset-4"
+          >
+            Back to my last answer
+          </button>
+        </div>
       </section>
     );
   }
@@ -1143,9 +1161,6 @@ export function PulseCheck() {
             <Link href="/contact" className="inline-flex items-center gap-2 font-sans text-sm font-semibold text-white underline decoration-white/60 underline-offset-4 transition hover:decoration-white">
               Send me a message <ArrowRight size={16} aria-hidden="true" />
             </Link>
-            <button type="button" onClick={restart} className="bg-transparent p-0 text-sm font-medium text-white/75 transition hover:text-white hover:underline hover:underline-offset-4">
-              Retake the pulse check
-            </button>
           </div>
         </section>
 
@@ -1178,7 +1193,13 @@ export function PulseCheck() {
             <Button
               type="button"
               variant="outline"
-              onClick={emailResults}
+              onClick={() => {
+                if (subscribed && email) {
+                  emailResults();
+                } else {
+                  setShowEmailModal(true);
+                }
+              }}
               className="!rounded-lg !border-white/50 !bg-transparent !text-white hover:!bg-white/10 cursor-pointer"
             >
               Send me my results
@@ -1186,6 +1207,75 @@ export function PulseCheck() {
           </div>
         </section>
       </div>
+
+      <div className="flex justify-center">
+        <button type="button" onClick={restart} className="bg-transparent p-0 text-sm font-medium text-[#626a69] transition hover:text-[#171514] hover:underline hover:underline-offset-4">
+          Retake the pulse check
+        </button>
+      </div>
+
+      {showEmailModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          onClick={(event) => { if (event.target === event.currentTarget) setShowEmailModal(false); }}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Email your results"
+        >
+          <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-xl sm:p-8">
+            <h2 className="m-0 font-[var(--font-heading)] text-2xl font-semibold text-[#171514]">
+              Email your results
+            </h2>
+            <p className="m-0 mt-2 text-sm leading-6 text-[#555d5c]">
+              Enter your email to receive your results and practical follow-up
+              guidance. Your email is also added as a watermark to downloaded
+              reports.
+            </p>
+            <form onSubmit={handleSubscribe} className="mt-5 flex flex-col gap-4">
+              <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden" />
+              <input
+                type="email"
+                name="email"
+                autoComplete="email"
+                required
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                placeholder="you@organisation.com"
+                className="min-h-12 w-full rounded-lg border border-[#bfcac8] bg-white px-4 text-base text-[#171514] outline-none placeholder:text-[#7a8280] focus:border-brand-action focus:ring-2 focus:ring-brand-action/20"
+              />
+              <label className="flex cursor-pointer items-start gap-3 text-sm leading-6 text-[#555d5c]">
+                <input
+                  type="checkbox"
+                  name="modal-email-consent"
+                  required
+                  checked={emailConsent}
+                  onChange={(event) => setEmailConsent(event.target.checked)}
+                  className="mt-1 size-4 shrink-0 accent-[#17686c]"
+                />
+                <span>I agree to receive my results and related follow-up emails. I can unsubscribe at any time.</span>
+              </label>
+              <div className="flex flex-wrap items-center gap-3">
+                <Button
+                  type="submit"
+                  size="lg"
+                  disabled={emailSubmitting}
+                  className="!rounded-lg cursor-pointer fancy-button"
+                >
+                  {emailSubmitting ? "Adding you…" : "Send my results"} <ArrowRight data-icon="inline-end" />
+                </Button>
+                <button
+                  type="button"
+                  onClick={() => setShowEmailModal(false)}
+                  className="bg-transparent p-0 text-sm font-semibold text-[#626a69] hover:text-[#171514] hover:underline hover:underline-offset-4"
+                >
+                  Cancel
+                </button>
+              </div>
+              {emailError && <p role="alert" className="m-0 text-sm text-red-700">{emailError}</p>}
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

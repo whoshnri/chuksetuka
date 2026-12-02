@@ -1,7 +1,32 @@
+"use client"
+
+import { useState } from "react"
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight, CalendarBlank as CalendarDays, ChatCircleText, EnvelopeSimple as Mail } from "./phosphor-icons"
 import { ContactForm } from "./contact-form"
 import { SiteShell } from "./site-shell"
+
+function CalendlyEmbed() {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <section className="relative w-full overflow-hidden rounded-lg border border-[#d8dfde] bg-white" aria-label="Book a 30-minute call">
+      {!loaded && (
+        <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#f7f9f8]" aria-hidden="true">
+          <div className="flex flex-col items-center gap-3 text-center">
+            <div className="size-8 animate-spin rounded-full border-2 border-[#d8dfde] border-t-[#17686c]" />
+            <p className="m-0 text-sm text-[#5b6264]">Loading booking calendar…</p>
+          </div>
+        </div>
+      )}
+      <iframe
+        className="relative block h-[820px] w-full border-0 sm:h-[760px]"
+        src="https://calendly.com/chuksetuka/30min"
+        title="Schedule a 30-minute call with Chuks Etuka"
+        onLoad={() => setLoaded(true)}
+      />
+    </section>
+  );
+}
 
 export function BookCallPage() {
   return (
@@ -12,16 +37,10 @@ export function BookCallPage() {
           <p className="m-0 text-base leading-7 text-[#555d5c]">Book a free 30-minute call to talk through your organisation’s needs and explore the right support.</p>
           <div className="mt-2 flex flex-col items-start gap-3">
             <a className="inline-flex items-center gap-2 font-sans text-sm font-semibold text-[#17686c] no-underline hover:text-[#e9611b]" href="mailto:info@chuksetukaconsulting.com"><Mail size={18} aria-hidden="true" />info@chuksetukaconsulting.com</a>
-            <a className="inline-flex items-center gap-2 font-sans text-sm font-semibold text-[#17686c] no-underline hover:text-[#e9611b]" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={16} aria-hidden="true" /></a>
+            <a className="inline-flex items-center gap-2 font-sans text-sm font-semibold text-[#17686c] no-underline hover:text-[#e9611b]" href="https://www.linkedin.com/in/chuks-etuka-assoc-cipd-42591632" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={16} aria-hidden="true" /></a>
           </div>
         </header>
-        <section className="w-full overflow-hidden rounded-lg border border-[#d8dfde] bg-white" aria-label="Book a 30-minute call">
-          <iframe
-            className="block h-[820px] w-full border-0 sm:h-[760px]"
-            src="https://calendly.com/chuksetuka/30min"
-            title="Schedule a 30-minute call with Chuks Etuka"
-          />
-        </section>
+        <CalendlyEmbed />
       </div>
     </SiteShell>
   )
