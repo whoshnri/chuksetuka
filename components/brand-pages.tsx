@@ -506,7 +506,7 @@ export function ServicesPage() {
                 alt={service.alt}
                 fill
                 sizes="(max-width: 980px) 100vw, 480px"
-                className="object-top"
+                className="object-right"
               />
             </figure>
             <div className="service-detail__copy !gap-5">

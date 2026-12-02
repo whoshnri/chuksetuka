@@ -6,12 +6,12 @@ import { ActionLink } from "./site-ui"
 
 const images = [
   { src: "/assets/tedx-chuks.jpg", alt: "Chuks at TEDx Trafford" },
-  { src: "/images/1771853186642.jpeg", alt: "Chuks in traditional Igbo attire" },
-  { src: "/images/group.jpeg", alt: "Chuks with a diverse group of workshop participants" },
-  { src: "/assets/masterclass-hero.jpg", alt: "Chuks delivering a session with EDI Champions for Advance UK" },
-  { src: "/assets/service-keynote.jpg", alt: "Chuks speaking at a TEDx event" },
+  { src: "/images/1771853186642.jpeg", alt: "Chuks in traditional Igbo attire", fit: "object-top" as const },
+  { src: "/assets/gallery-two.jpg", alt: "Chuks at a workshop session" },
+  { src: "/assets/founder-audience.jpg", alt: "Chuks speaking to an audience", fit: "object-top" as const },
+  { src: "/assets/service-keynote.jpg", alt: "Chuks speaking at a TEDx event", fit: "object-top" as const },
   { src: "/assets/service-leadership.jpg", alt: "Chuks on a panel discussion about leadership and culture change" },
-  { src: "/assets/gallery-advance-uk.jpg", alt: "Chuks facilitating an EDI Champions session for Advance UK" },
+  { src: "/assets/gallery-advance-uk.jpg", alt: "Chuks facilitating an EDI Champions session for Advance UK", fit: "object-top" as const },
   { src: "/images/1790022052206.jpeg", alt: "Chuks holding Talk Like TED book" },
   { src: "/assets/service-training.jpg", alt: "Chuks speaking to an audience at TEDx Trafford" },
   { src: "/images/1762874376567.jpeg", alt: "Chuks on a cobbled street in Canterbury" },
@@ -110,7 +110,7 @@ export function HeroImageReveal() {
                   alt={img.alt}
                   fill
                   sizes={isHero ? "100vw" : "(max-width: 640px) 50vw, 25vw"}
-                  className="object-cover"
+                  className={`object-cover ${img.fit ?? ""}`}
                   priority={isHero}
                 />
               </figure>
