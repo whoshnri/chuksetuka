@@ -87,7 +87,7 @@ function InsightsHeader({
 }) {
   return (
     <PageIntro
-      title="Notes on inclusion, leadership and culture."
+      title="Blogs on inclusion, leadership and culture."
       description="Articles, talks and resources from Chuks."
     >
       <nav
@@ -121,7 +121,7 @@ export async function InsightsPage() {
     return (
       <SiteShell activePage="insights">
         <ContentError
-          title="Insights unavailable"
+          title="Blogs unavailable"
           message="We couldn't load the articles right now. Please try again in a moment."
           returnHref="/"
           returnLabel="Return home"
@@ -138,7 +138,7 @@ export async function InsightsPage() {
     <SiteShell activePage="insights">
       <header className="flex flex-col items-start gap-6">
         <h1 className="m-0 max-w-[14ch] font-[var(--font-heading)] text-5xl font-bold leading-[.99] tracking-[-.045em] sm:text-6xl lg:text-[clamp(48px,6vw,84px)]">
-          Notes on inclusion, leadership and culture.
+          Blogs on inclusion, leadership and culture.
         </h1>
         <p className="m-0 max-w-2xl text-lg leading-7 text-[#4a4542]">
           Articles, talks and resources from Chuks.
@@ -258,13 +258,13 @@ export function InsightCategoryPage({
           </div>
         ) : (
           <p className="empty-category">
-            More articles on this topic are being prepared. Browse all insights
+            More articles on this topic are being prepared. Browse all blogs
             for the latest resources.
           </p>
         )}
         <Link href="/insights" className="text-link">
           <ArrowLeft size={16} aria-hidden="true" />
-          Back to all insights
+          Back to all blogs
         </Link>
       </section>
     </SiteShell>
@@ -279,7 +279,7 @@ export function InsightArticlePage({ article, relatedArticles = [] }: { article:
   return (
     <SiteShell activePage="insights" className="insight-article-page">
       <div className="article-breadcrumb !justify-center text-center">
-        <Link href="/insights">Insights</Link>
+        <Link href="/insights">Blogs</Link>
         <span aria-hidden="true">/</span>
         <Link href={`/insights/category/${article.categorySlug}`}>
           {article.category}
@@ -319,9 +319,9 @@ export function InsightArticlePage({ article, relatedArticles = [] }: { article:
       {related.length > 0 && (
         <section className="related-insights">
           <div className="section-heading-row">
-            <h2>Related insights</h2>
+            <h2>Related blogs</h2>
             <Link href="/insights" className="text-link">
-              All insights <ArrowRight size={16} aria-hidden="true" />
+              All blogs <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
           <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">

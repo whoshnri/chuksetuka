@@ -113,7 +113,7 @@ export function SiteFooter() {
           <span className="site-footer__label">Explore</span>
           <Link href="/about">About Chuks</Link>
           <Link href="/services">Services</Link>
-          <Link href="/insights">Insights</Link>
+          <Link href="/insights">Blogs</Link>
         </nav>
         <Link href="/" className="site-footer__brand" aria-label="Chuks Etuka Consulting home">
           <Image src={paperAssets.logo} alt="Chuks Etuka Consulting" width={190} height={90} />

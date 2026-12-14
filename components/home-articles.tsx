@@ -77,9 +77,9 @@ export function HomeArticles() {
   }
 
   return (
-    <section className="home-articles" id="insights">
+    <section className="home-articles" id="blogs">
       <div className="home-articles__header">
-        <SectionHeading title="Latest insights" />
+        <SectionHeading title="Latest blogs" />
         <div className="home-articles__nav" aria-label="Scroll articles">
           <button
             type="button"
@@ -108,7 +108,7 @@ export function HomeArticles() {
       </div>
       <div className="home-articles__footer">
         <Link href="/insights" className="text-link">
-          View all insights <PhosphorArrowRight size={16} aria-hidden="true" />
+          View all blogs <PhosphorArrowRight size={16} aria-hidden="true" />
         </Link>
       </div>
     </section>

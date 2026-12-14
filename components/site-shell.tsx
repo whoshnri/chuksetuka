@@ -63,7 +63,7 @@ function NavigationLinks({ activePage, mobile = false }: { activePage: SitePageK
             <span>Pulse Check</span><span className="menu-link-arrow"><ArrowUpRight size={23} /><ArrowUpRight size={23} /></span>
           </Link>
           <Link href="/insights" className={`nav-link nav-link--sub${activePage === "insights" ? " nav-link--selected" : ""}`} aria-current={activePage === "insights" ? "page" : undefined}>
-            <span>Insights</span><span className="menu-link-arrow"><ArrowUpRight size={23} /><ArrowUpRight size={23} /></span>
+            <span>Blogs</span><span className="menu-link-arrow"><ArrowUpRight size={23} /><ArrowUpRight size={23} /></span>
           </Link>
         </NavGroup>
       <Link href="/contact" className={`nav-link${activePage === "contact" ? " nav-link--selected" : ""}`} aria-current={activePage === "contact" ? "page" : undefined}>

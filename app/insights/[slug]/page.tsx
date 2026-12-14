@@ -11,7 +11,7 @@ type PageProps = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
   const { article } = await getArticle(slug)
-  if (!article) return { title: "Insight not found" }
+  if (!article) return { title: "Blog not found" }
   return {
     title: article.title,
     description: article.excerpt,
@@ -31,7 +31,7 @@ export default async function Page({ params }: PageProps) {
           title="Article unavailable"
           message="We couldn't load this article right now. Please try again in a moment."
           returnHref="/insights"
-          returnLabel="Back to insights"
+          returnLabel="Back to blogs"
         />
       </SiteShell>
     )

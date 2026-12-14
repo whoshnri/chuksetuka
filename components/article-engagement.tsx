@@ -453,7 +453,7 @@ export function ArticleEngagement({
                     Share this article
                   </h2>
                   <p className="m-0 text-sm leading-5 text-[#5b6264]">
-                    Send this insight to someone who may find it useful.
+                    Send this blog to someone who may find it useful.
                   </p>
                 </div>
                 <button

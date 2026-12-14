@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const category = categories?.find((item) => item.slug === slug)
   if (!category) return { title: "Topic not found" }
   return {
-    title: `${category.label} Insights & Articles`,
+    title: `${category.label} Blogs & Articles`,
     description: `Articles and resources on ${category.label.toLowerCase()} from Chuks Etuka Consulting.`,
     alternates: { canonical: `/insights/category/${slug}` },
   }
@@ -33,10 +33,10 @@ export default async function Page({ params }: PageProps) {
     return (
       <SiteShell activePage="insights">
         <ContentError
-          title="Insights unavailable"
+          title="Blogs unavailable"
           message="We couldn't load the articles right now. Please try again in a moment."
           returnHref="/insights"
-          returnLabel="Back to insights"
+          returnLabel="Back to blogs"
         />
       </SiteShell>
     )
