@@ -1,60 +1,12 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
-import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { ArrowRight as PhosphorArrowRight, Clock } from './phosphor-icons'
 import type { InsightArticle } from './insights-data'
+import { InsightArticleCard } from './insight-article-card'
 
 const PAGE_SIZE = 10
 
-function InsightArticleCard({ article }: { article: InsightArticle }) {
-  return (
-    <article className="insight-fancy-card group flex h-full min-w-0 flex-col overflow-hidden bg-white text-[#0a0a0a] shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
-      <Link
-        href={`/insights/${article.slug}`}
-        className="relative block aspect-[16/10] w-full overflow-hidden"
-        aria-label={`Read ${article.title}`}
-      >
-        <Image
-          className="object-cover transition duration-500 group-hover:scale-105"
-          src={article.image}
-          alt={article.imageAlt}
-          fill
-          sizes="(max-width: 700px) 100vw, 320px"
-        />
-      </Link>
-      <div className="flex flex-1 flex-col items-start gap-2.5 bg-[#17686c] p-5 text-white sm:p-[22px]">
-        <h2 className="m-0 font-[var(--font-heading)] text-[21px] font-bold leading-[1.3] tracking-[-.01em]">
-          <Link
-            className="text-white no-underline transition hover:text-white/80"
-            href={`/insights/${article.slug}`}
-          >
-            {article.title}
-          </Link>
-        </h2>
-        <p className="insight-excerpt m-0 text-[15px] leading-6 text-white">
-          {article.excerpt}
-        </p>
-        <p className="m-0 flex flex-wrap items-center gap-1.5 text-[13px] text-white">
-          <span>{article.date}</span>
-          <span aria-hidden="true">&middot;</span>
-          <span className="inline-flex items-center gap-1">
-            <Clock size={14} aria-hidden="true" />
-            {article.minutes} min read
-          </span>
-        </p>
-        <Link
-          href={`/insights/${article.slug}`}
-          className="text-link mt-auto inline-flex items-center gap-2 pt-1.5 font-semibold no-underline"
-        >
-          Read article <PhosphorArrowRight size={16} aria-hidden="true" />
-        </Link>
-      </div>
-    </article>
-  )
-}
 
 export function InsightsGrid({ articles }: { articles: InsightArticle[] }) {
   const [page, setPage] = useState(1)

@@ -9,7 +9,16 @@ import { SiteShell } from "./site-shell"
 import { ActionLink, PageCta, PageIntro, SectionHeading, paperAssets } from "./site-ui"
 import type { GalleryItem } from "@/lib/server/content"
 
-const clientQuotes = [
+type ClientQuote = {
+  quote: string
+  copy?: string
+  name?: string
+  role?: string
+  logo?: string
+  logoAlt?: string
+}
+
+const clientQuotes: ClientQuote[] = [
   {
     quote: "Working with Chuks Etuka was an absolute game-changer. He doesn't just talk about inclusion; he embodies it.",
     copy: "Chuks has this rare ability to make complex issues feel human and relatable. He invites reflection without shame and helps people understand what psychological safety and belonging mean day to day. We collaborated on a webinar together, and it ended up being one of our most popular sessions. It was only 50 minutes, but the impact was huge.",
@@ -23,6 +32,11 @@ const clientQuotes = [
     copy: "Chuks has a vast amount of knowledge and was able to deliver this training in a way which made it relevant to the service I work in. The training was thought-provoking and powerful.",
     name: "Nicky Dean",
     role: "Senior Operations Manager, Victim Support",
+  },
+  {
+    quote: "Asking Chuks to speak at our leadership event was just phenomenal. He was able to engage with the audience and explain his story and journey in such a personal way. We would definitely work with him again.",
+    name: "Meena Kumari (PGcert)",
+    role: "CEO, H.O.P.E Training & Consultancy (Helping Other People Everyday)",
   },
 ]
 
@@ -46,20 +60,24 @@ export function TestimonialsPage() {
       <PageIntro eyebrow="Testimonials" title="What clients say about working with me." description="Feedback from training partners, practitioners and senior teams." />
       <div className="testimonials-editorial">
         {clientQuotes.map((item) => (
-          <article className="testimonial-editorial" key={item.name}>
+          <article className="testimonial-editorial" key={item.name || item.quote}>
             <div className="testimonial-editorial__accent" aria-hidden="true" />
             <div className="testimonial-editorial__body">
               <blockquote className="testimonial-editorial__quote">&ldquo;{item.quote}&rdquo;</blockquote>
-              <p className="testimonial-editorial__detail">{item.copy}</p>
-              <footer className="testimonial-editorial__footer">
-                <div className="testimonial-editorial__attribution">
-                  <strong>{item.name}</strong>
-                  <span>{item.role}</span>
-                </div>
-                {item.logo && (
-                  <Image src={item.logo} alt={item.logoAlt || ""} width={120} height={48} className="testimonial-editorial__logo" />
-                )}
-              </footer>
+              {item.copy && <p className="testimonial-editorial__detail">{item.copy}</p>}
+              {(item.name || item.role || item.logo) && (
+                <footer className="testimonial-editorial__footer">
+                  {(item.name || item.role) && (
+                    <div className="testimonial-editorial__attribution">
+                      {item.name && <strong>{item.name}</strong>}
+                      {item.role && <span>{item.role}</span>}
+                    </div>
+                  )}
+                  {item.logo && (
+                    <Image src={item.logo} alt={item.logoAlt || ""} width={120} height={48} className="testimonial-editorial__logo" />
+                  )}
+                </footer>
+              )}
             </div>
           </article>
         ))}

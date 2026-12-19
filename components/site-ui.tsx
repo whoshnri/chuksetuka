@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "./phosphor-icons"
 import type { ReactNode } from "react"
+import { FooterNewsletter } from "./footer-newsletter"
 
 export const paperAssets = {
   logo: "/assets/logo.png",
@@ -113,11 +114,14 @@ export function SiteFooter() {
           <span className="site-footer__label">Explore</span>
           <Link href="/about">About Chuks</Link>
           <Link href="/services">Services</Link>
-          <Link href="/insights">Blogs</Link>
+          <Link href="/blogs">Blogs</Link>
         </nav>
-        <Link href="/" className="site-footer__brand" aria-label="Chuks Etuka Consulting home">
-          <Image src={paperAssets.logo} alt="Chuks Etuka Consulting" width={190} height={90} />
-        </Link>
+        <div className="site-footer__brand-group">
+          <Link href="/" className="site-footer__brand" aria-label="Chuks Etuka Consulting home">
+            <Image src={paperAssets.logo} alt="Chuks Etuka Consulting" width={190} height={90} />
+          </Link>
+          <FooterNewsletter />
+        </div>
         <nav aria-label="Connect">
           <span className="site-footer__label">Connect</span>
           <Link href="/book-a-call">Book a call</Link>
@@ -133,16 +137,44 @@ export function SiteFooter() {
   )
 }
 
-export function PartnerSection({ showEyebrow = true, className = "" }: { showEyebrow?: boolean; className?: string } = {}) {
-  return (
-    <section className={`partner-section${className ? ` ${className}` : ""}`}>
+export function PartnerSection({
+  className = "",
+  title = "Chuks Etuka Consulting × Reed Learning",
+}: { showEyebrow?: boolean; className?: string; title?: string } = {}) {
+  const isFeatured = className.includes("partner-section--featured")
+  const featuredSectionClassName = isFeatured
+    ? "!flex !min-h-[360px] !flex-col !justify-start !gap-4 !rounded-none !border-0 !bg-[var(--brand-green-ink)] !p-[32px_clamp(20px,3vw,32px)_112px] text-white [clip-path:url(#shape-pear-br)] max-[980px]:!px-6 max-[980px]:!pt-7 max-[980px]:!pb-24 max-[640px]:!px-5"
+    : "rounded-xl!"
+  const featuredContentClassName = isFeatured
+    ? "!flex !h-full !flex-1 !flex-col !items-start !gap-4 !border-0 !bg-transparent !p-0 !shadow-none"
+    : ""
+  const logoLayoutClassName = isFeatured
+    ? "!flex !w-full !flex-none !flex-row !items-center !justify-center !gap-[clamp(12px,2vw,24px)]"
+    : ""
+  const featuredLogoClassName = isFeatured
+    ? "!w-[136px] !h-16 !min-w-0 !max-w-[136px] !flex-[1_1_136px] !rounded-[var(--ui-radius)] !bg-white !p-[8px_12px] object-contain object-center"
+    : "bg-white! max-w-[300px]! mx-auto! rounded-xl!"
+  const featuredXClassName = isFeatured
+    ? "!grid !h-auto !w-[clamp(42px,5vw,60px)] !flex-none !place-items-center !text-white font-serif !text-[clamp(44px,5vw,60px)] !font-normal !leading-none"
+    : ""
+  const featuredCopyClassName = isFeatured ? "!flex-1 !text-white" : ""
+  const featuredDescriptionClassName = isFeatured ? "!text-white/90" : ""
+  const featuredLinkClassName = isFeatured
+    ? "!mt-auto !bg-white !text-[#0a0a0a] hover:!bg-[#f1f1f1] hover:!text-[#0a0a0a]"
+    : ""
 
-      <div className="partner-section__content">
-        <Image src={paperAssets.reedLearning} alt="Reed Learning logo" width={180} height={90} className="partner-section__logo" />
-        <div>
-          <h2>Reed Learning</h2>
-          <p>Reed Learning is dedicated to delivering high-quality training and professional development for your business or organisation. They make employee learning simple and effective with curated learning packages, a breadth of digital and in-person learning products, and tailored advice to help you find the right solution for your business.</p>
-          <a href="https://www.reedlearning.com/" target="_blank" rel="noreferrer" className="action-link action-link--teal">
+  return (
+    <section className={`partner-section ${featuredSectionClassName}${className ? ` ${className}` : ""}`}>
+      <div className={`partner-section__content ${featuredContentClassName}`}>
+        <div className={`partner-section__logos ${logoLayoutClassName}`} aria-label="Chuks Etuka Consulting in partnership with Reed Learning">
+          <Image src={paperAssets.logo} alt="Chuks Etuka Consulting" width={190} height={90} className={`partner-section__brand-logo ${featuredLogoClassName}`} />
+          <span className={`partner-section__x ${featuredXClassName}`} aria-hidden="true">×</span>
+          <Image src={paperAssets.reedLearning} alt="Reed Learning" width={180} height={90} className={`partner-section__logo ${featuredLogoClassName}`} />
+        </div>
+        <div className={`partner-section__copy ${featuredCopyClassName}`}>
+          <h2>We partner with Reed Learning</h2>
+          <p className={featuredDescriptionClassName}>Together we make high-quality training and professional development easier to access. Their curated learning packages, digital and in-person courses, and tailored advice help organisations find the right learning for their people.</p>
+          <a href="https://www.reedlearning.com/" target="_blank" rel="noreferrer" className={`action-link action-link--teal ${featuredLinkClassName}`}>
             <span>Explore Reed Learning</span> <ArrowRight size={16} strokeWidth={1.8} aria-hidden="true" />
           </a>
         </div>

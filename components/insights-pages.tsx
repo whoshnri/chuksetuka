@@ -6,7 +6,7 @@ import { PageCta, PageIntro } from "./site-ui";
 import { BounceSidebar } from "./bounce-sidebar";
 import { ArticleEngagement } from "./article-engagement";
 import { ArticleRichText, getArticleOutline, legacyParagraphsToArticleBody } from "./article-rich-text";
-import { ArrowRight as PhosphorArrowRight, Clock } from "./phosphor-icons";
+import { InsightArticleCard } from "./insight-article-card";
 import {
   insightCategories,
   type InsightArticle,
@@ -15,68 +15,6 @@ import { getArticles, getCategories } from "@/lib/server/content";
 import { InsightsGrid } from "./insights-grid";
 import { ContentError } from "./content-error";
 
-function InsightArticleCard({
-  article,
-  featured = false,
-}: {
-  article: InsightArticle;
-  featured?: boolean;
-}) {
-  return (
-    <article
-      className={`insight-fancy-card group flex h-full min-w-0 flex-col overflow-hidden bg-white text-[#0a0a0a] shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg ${featured ? "lg:grid lg:grid-cols-[1.1fr_1fr]" : ""}`}
-    >
-      <Link
-        href={`/insights/${article.slug}`}
-        className={`relative block aspect-[16/10] w-full overflow-hidden ${featured ? "lg:aspect-auto lg:min-h-[360px] lg:rounded-l-md lg:rounded-tr-none" : ""}`}
-        aria-label={`Read ${article.title}`}
-      >
-        <Image
-          className="object-cover transition duration-500 group-hover:scale-105"
-          src={article.image}
-          alt={article.imageAlt}
-          fill
-          sizes={
-            featured
-              ? "(max-width: 980px) 100vw, 520px"
-              : "(max-width: 700px) 100vw, 320px"
-          }
-        />
-      </Link>
-      <div
-        className={`flex flex-1 flex-col items-start gap-2.5 bg-[#17686c] p-5 text-white sm:p-[22px] ${featured ? "lg:justify-center lg:p-8" : ""}`}
-      >
-        <h2
-          className={`m-0 font-[var(--font-heading)] text-[21px] font-bold leading-[1.3] tracking-[-.01em] ${featured ? "lg:text-[28px] lg:leading-[1.2]" : ""}`}
-        >
-          <Link
-            className="text-white no-underline transition hover:text-white/80"
-            href={`/insights/${article.slug}`}
-          >
-            {article.title}
-          </Link>
-        </h2>
-        <p className="insight-excerpt m-0 text-[15px] leading-6 text-white">
-          {article.excerpt}
-        </p>
-        <p className="m-0 flex flex-wrap items-center gap-1.5 text-[13px] text-white">
-          <span>{article.date}</span>
-          <span aria-hidden="true">·</span>
-          <span className="inline-flex items-center gap-1">
-            <Clock size={14} aria-hidden="true" />
-            {article.minutes} min read
-          </span>
-        </p>
-        <Link
-          href={`/insights/${article.slug}`}
-          className="text-link mt-auto inline-flex items-center gap-2 pt-1.5 font-semibold no-underline"
-        >
-          Read article <PhosphorArrowRight size={16} aria-hidden="true" />
-        </Link>
-      </div>
-    </article>
-  );
-}
 
 function InsightsHeader({
   activeCategory = "All",
@@ -95,14 +33,14 @@ function InsightsHeader({
         aria-label="Filter articles by category"
       >
         <Link
-          href="/insights"
+          href="/blogs"
           className={`inline-flex min-h-9 items-center rounded-l-md border border-r-0 px-3.5 text-[13px] no-underline transition ${activeCategory === "All" ? "border-[#17686c] bg-[#17686c] font-semibold text-white" : "border-[#d8dfde] text-[#3a3f40] hover:bg-[#e8f5f6]"}`}
         >
           All
         </Link>
         {categories.map((category, index) => (
           <Link
-            href={`/insights/category/${category.slug}`}
+            href={`/blogs/category/${category.slug}`}
             className={`inline-flex min-h-9 items-center border border-r-0 px-3.5 text-[13px] no-underline transition ${index === categories.length - 1 ? "rounded-r-md border-r" : "rounded-none"} ${activeCategory === category.label ? "border-[#17686c] bg-[#17686c] font-semibold text-white" : "border-[#d8dfde] text-[#3a3f40] hover:bg-[#e8f5f6]"}`}
             key={category.slug}
           >
@@ -148,14 +86,14 @@ export async function InsightsPage() {
           aria-label="Filter articles by category"
         >
           <Link
-            href="/insights"
+            href="/blogs"
             className="inline-flex min-h-9 items-center rounded-l-md border border-r-0 border-[#17686c] bg-[#17686c] px-3.5 text-[13px] font-semibold text-white"
           >
             All
           </Link>
           {categories.map((category, index) => (
             <Link
-              href={`/insights/category/${category.slug}`}
+              href={`/blogs/category/${category.slug}`}
               className={`inline-flex min-h-9 items-center border border-r-0 border-[#d8dfde] px-3.5 text-[13px] text-[#3a3f40] no-underline transition hover:bg-[#e8f5f6] ${index === categories.length - 1 ? "rounded-r-md border-r" : "rounded-none"}`}
               key={category.slug}
             >
@@ -182,7 +120,7 @@ export async function InsightsPage() {
                 >
                   <Link
                     className="text-base font-semibold leading-6 text-white hover:underline"
-                    href={`/insights/${article.slug}`}
+                    href={`/blogs/${article.slug}`}
                   >
                     {article.title}
                   </Link>
@@ -262,7 +200,7 @@ export function InsightCategoryPage({
             for the latest resources.
           </p>
         )}
-        <Link href="/insights" className="text-link">
+        <Link href="/blogs" className="text-link">
           <ArrowLeft size={16} aria-hidden="true" />
           Back to all blogs
         </Link>
@@ -279,9 +217,9 @@ export function InsightArticlePage({ article, relatedArticles = [] }: { article:
   return (
     <SiteShell activePage="insights" className="insight-article-page">
       <div className="article-breadcrumb !justify-center text-center">
-        <Link href="/insights">Blogs</Link>
+        <Link href="/blogs">Blogs</Link>
         <span aria-hidden="true">/</span>
-        <Link href={`/insights/category/${article.categorySlug}`}>
+        <Link href={`/blogs/category/${article.categorySlug}`}>
           {article.category}
         </Link>
       </div>
@@ -294,7 +232,7 @@ export function InsightArticlePage({ article, relatedArticles = [] }: { article:
           <span className="article-chip">{article.minutes} min read</span>
           <Link
             className="article-chip article-chip--active"
-            href={`/insights/category/${article.categorySlug}`}
+            href={`/blogs/category/${article.categorySlug}`}
           >
             {article.category}
           </Link>
@@ -320,7 +258,7 @@ export function InsightArticlePage({ article, relatedArticles = [] }: { article:
         <section className="related-insights">
           <div className="section-heading-row">
             <h2>Related blogs</h2>
-            <Link href="/insights" className="text-link">
+            <Link href="/blogs" className="text-link">
               All blogs <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>

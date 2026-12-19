@@ -9,7 +9,7 @@ const assets = {
   speaking: '/assets/founder-audience.jpg',
 }
 
-const livedExperienceCopy = `Hi, I’m Chuks Etuka, you can call me Chuks. It is the short form for Chukwunweike. It is not spelt ‘Chucks’, Chuck’, ‘Chiks’, ‘Tuks’, Chooooks…. It is simply Chuks…I am a DEI&B leader, speaker, and strategist with a solid 20+ years under my belt working across social justice, charity, public, and private sectors. Basically, I’ve been around the block (and probably redesigned a few ramps while I was at it). As a proud Black man living with a disability, I don’t get to “opt out” of conversations about race, inclusion, or accessibility, my very existence is the conversation. I’ve walked into rooms where I’ve been underestimated before I even spoke. I’ve had to navigate systems that weren’t built for bodies like mine and question whether I was being excluded because of my skin colour, my disability or both.`
+const livedExperienceCopy = `Hi, I’m Chuks Etuka. I am a DEI&B (Diversity, Equity, Inclusion and Belonging) leader, speaker, and strategist with 20+ years under my belt working across social justice, charity, public and private sectors.`
 
 function IntroSection() {
   return (

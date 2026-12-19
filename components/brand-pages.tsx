@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Check } from "lucide-react";
-import { ArrowRight, Play, Scales, Target, UsersThree } from "./phosphor-icons";
+import { ArrowRight, Scales, Target, UsersThree } from "./phosphor-icons";
 import { ScrollQuote } from "./scroll-quote";
 import { MasterclassFeature } from "./masterclass-feature";
 import { HeroImageReveal } from "./hero-image-reveal";
@@ -20,6 +20,7 @@ import {
   paperAssets,
 } from "./site-ui";
 import { HomepageEngagementPopups } from "./homepage-engagement-popups";
+import { getArticles } from "@/lib/server/content";
 
 const homeServices = [
   {
@@ -64,8 +65,8 @@ const aboutImages = [
     alt: "Chuks Etuka at a community training event",
   },
   {
-    src: paperAssets.galleryOne,
-    alt: "Chuks Etuka with participants after an inclusive practice training",
+    src: "/assets/about-group.jpeg",
+    alt: "Chuks Etuka with a group of participants after a training session",
   },
   {
     src: paperAssets.galleryThree,
@@ -189,7 +190,12 @@ const bookingSteps = [
   },
 ];
 
-export function HomePage() {
+export async function HomePage() {
+  const articles = await getArticles()
+  const latestArticles = articles?.slice(0, 8).map(({ slug, title, date, minutes, excerpt, image, imageAlt }) => ({
+    slug, title, date, minutes, excerpt, image, imageAlt,
+  })) ?? null
+
   return (
     <SiteShell activePage="home" className="home-page">
       <section className="home-hero" aria-labelledby="home-title">
@@ -203,8 +209,8 @@ export function HomePage() {
               Boost impact.
             </h1>
             <p>
-              DEI&amp;B can’t be solved with a policy alone. Ticking boxes
-              doesn’t fix culture or power imbalances. I help organisations turn
+              DEI&amp;B (Diversity, Equity, Inclusion and Belonging) cannot be solved with a policy alone. Ticking boxes
+              do not fix culture or power imbalances. I help organisations turn
               good intentions into tangible action.
             </p>
             <div className="action-row">
@@ -231,16 +237,15 @@ export function HomePage() {
         <div className="split-section__copy">
           <h2>Lived experience, turned into structural change.</h2>
           <p>
-            Hi, I’m Chuks Etuka, you can call me Chuks. It is the short form for
-            Chukwunweike. It is not spelt ‘Chucks’, Chuck’, ‘Chiks’, ‘Tuks’,
-            Chooooks…. It is simply Chuks…I am a DEI&amp;B leader, speaker, and
-            strategist with a solid 20+ years under my belt working across
-            social justice, charity, public, and private sectors.
+            Hi, I’m Chuks Etuka. I am a DEI&amp;B (Diversity, Equity, Inclusion
+            and Belonging) leader, speaker, and strategist with 20+ years under
+            my belt working across social justice, charity, public and private
+            sectors.
           </p>
           <p>
             Basically, I’ve been around the block (and probably redesigned a few
             ramps while I was at it). As a proud Black man living with a
-            disability, I don’t get to "opt out" of conversations about race,
+            disability, I do not get to "opt out" of conversations about race,
             inclusion or accessibility. My very existence is the conversation.
           </p>
           <Link href="/founder" className="text-link">
@@ -275,7 +280,7 @@ export function HomePage() {
         <div className="service-card-grid">
           {homeServices.map((service) => (
             <article
-              className="service-card home-service-card"
+              className="service-card home-service-card max-[640px]:!border-2 max-[640px]:!border-solid max-[640px]:!border-[#d8d1cd]"
               key={service.label}
             >
               <p className="eyebrow">{service.label}</p>
@@ -302,8 +307,8 @@ export function HomePage() {
             <span>01</span>
             <h3>I decode DEI&amp;B</h3>
             <p>
-              A translator for all things equity and inclusion. No corporate
-              jargon, no academic waffle, just clear insight.
+              I make equity and inclusion easier to understand, with practical
+              guidance you can put to work.
             </p>
           </article>
           <article className="impact-card">
@@ -327,11 +332,14 @@ export function HomePage() {
 
       <ScrollQuote />
 
-      <PartnerSection showEyebrow={false} />
+      <PartnerSection
+        title="Learning designed to move your people forward."
+        className="bg-[#ea7f2e]!"
+      />
 
       <HeroImageReveal />
 
-      <HomeArticles />
+      <HomeArticles articles={latestArticles} />
 
       <section className="home-faq masterclass-faq">
         <SectionHeading title="People usually ask." />
@@ -346,11 +354,11 @@ export function HomePage() {
 const homeFaqs: [string, string][] = [
   [
     "What does Chuks Etuka Consulting do?",
-    "We help organisations turn good intentions about diversity, equity, inclusion and belonging (DEI&B) into meaningful action. From training and strategy to accessibility audits and inclusive leadership coaching.",
+    "We help organisations turn good intentions about DEI&B (Diversity, Equity, Inclusion and Belonging) into meaningful action. From training and strategy to accessibility audits and inclusive leadership coaching.",
   ],
   [
     "Who do you work with?",
-    "Charities, local authorities, schools, community organisations, social enterprises, SMEs and other purpose-driven businesses. You don't need a dedicated DEI&B department to start the conversation.",
+    "Charities, local authorities, schools, community organisations, social enterprises, SMEs and other purpose-driven businesses. You don't need a dedicated DEI&B (Diversity, Equity, Inclusion and Belonging) department to start the conversation.",
   ],
   [
     "Can training be tailored to our organisation?",
@@ -420,16 +428,12 @@ export function AboutPage() {
           <article className="service-card service-card--video">
             <figure className="about-service-video">
               <Image
-                src={paperAssets.homeSpeaker}
-                alt="Chuks Etuka speaking during a training session"
+                src={paperAssets.aboutWorkshop}
+                alt="Portrait of Chuks Etuka"
                 fill
                 sizes="(max-width: 760px) 100vw, 58vw"
               />
               <span className="about-service-video__shade" aria-hidden="true" />
-              <figcaption>
-                <Play size={16} />
-                Video placeholder
-              </figcaption>
             </figure>
             <div className="about-service-video__copy">
               <h3>Lived experience training &amp; facilitation</h3>
@@ -464,7 +468,7 @@ export function AboutPage() {
       </section>
 
       <div className="about-page__closing-cards">
-        <PartnerSection className="partner-section--featured" />
+        <PartnerSection className="partner-section--featured " />
         <PageCta
           className="page-cta--home-card"
           title="Let’s make belonging real, not just a line in the mission statement."
@@ -506,7 +510,7 @@ export function ServicesPage() {
                 alt={service.alt}
                 fill
                 sizes="(max-width: 980px) 100vw, 480px"
-                className="object-right"
+                className={service.id === "keynotes" ? "object-top" : "object-right"}
               />
             </figure>
             <div className="service-detail__copy !gap-5">

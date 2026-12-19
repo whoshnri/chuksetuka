@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useState, type MouseEvent, type ReactNode } from 'react'
-import { List, X } from './phosphor-icons'
+import { Menu, X } from 'lucide-react'
 
 type MobileHeaderProps = {
   logoSrc: string
@@ -45,7 +45,7 @@ export function MobileHeader({ logoSrc, children }: MobileHeaderProps) {
   return (
     <header className="mobile-header">
       <Link aria-label="Chuks Etuka Consulting home" className="mobile-brand" href="/">
-        <Image alt="Chuks Etuka Consulting" height={56} src={logoSrc} width={112} />
+        <Image alt="Chuks Etuka Consulting" height={64} src={logoSrc} width={129} />
       </Link>
       <button
         type="button"
@@ -54,7 +54,7 @@ export function MobileHeader({ logoSrc, children }: MobileHeaderProps) {
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
-        {open ? <X size={22} /> : <List size={22} />}
+        {open ? <X size={28} strokeWidth={3} /> : <Menu size={30} strokeWidth={3} />}
       </button>
       {visible && (
         <div

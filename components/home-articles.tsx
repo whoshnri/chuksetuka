@@ -1,53 +1,16 @@
 'use client'
 
 import { useRef, useState, useEffect, useCallback } from 'react'
-import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight as PhosphorArrowRight, Clock } from './phosphor-icons'
-import { insightArticles, type InsightArticle } from './insights-data'
-import { SectionHeading } from './site-ui'
+import { ArrowRight as PhosphorArrowRight } from './phosphor-icons'
+import type { InsightArticleCardData } from './insight-article-card'
+import { InsightArticleCard } from './insight-article-card'
 
-function ArticleCard({ article }: { article: InsightArticle }) {
-  return (
-    <article className="home-article-card group">
-      <Link
-        href={`/insights/${article.slug}`}
-        className="home-article-card__image"
-        aria-label={`Read ${article.title}`}
-      >
-        <Image
-          className="object-cover transition duration-500 group-hover:scale-105"
-          src={article.image}
-          alt={article.imageAlt}
-          fill
-          sizes="300px"
-        />
-      </Link>
-      <div className="home-article-card__body">
-        <h3>
-          <Link href={`/insights/${article.slug}`}>
-            {article.title}
-          </Link>
-        </h3>
-        <p className="home-article-card__excerpt">{article.excerpt}</p>
-        <p className="home-article-card__meta">
-          <span>{article.date}</span>
-          <span aria-hidden="true">&middot;</span>
-          <span className="inline-flex items-center gap-1">
-            <Clock size={14} aria-hidden="true" />
-            {article.minutes} min read
-          </span>
-        </p>
-      </div>
-    </article>
-  )
-}
-
-export function HomeArticles() {
+export function HomeArticles({ articles }: { articles: InsightArticleCardData[] | null }) {
   const trackRef = useRef<HTMLDivElement>(null)
   const [canScrollLeft, setCanScrollLeft] = useState(false)
-  const [canScrollRight, setCanScrollRight] = useState(true)
-  const articles = insightArticles.slice(0, 8)
+  const [canScrollRight, setCanScrollRight] = useState(false)
+  const latestArticles = articles?.slice(0, 8) ?? []
 
   const updateArrows = useCallback(() => {
     const el = trackRef.current
@@ -66,7 +29,7 @@ export function HomeArticles() {
       el.removeEventListener('scroll', updateArrows)
       window.removeEventListener('resize', updateArrows)
     }
-  }, [updateArrows])
+  }, [updateArrows, latestArticles.length])
 
   function scroll(direction: 'left' | 'right') {
     const el = trackRef.current
@@ -79,7 +42,7 @@ export function HomeArticles() {
   return (
     <section className="home-articles" id="blogs">
       <div className="home-articles__header">
-        <SectionHeading title="Latest blogs" />
+        <div className="section-heading"><h2>Latest blogs</h2></div>
         <div className="home-articles__nav" aria-label="Scroll articles">
           <button
             type="button"
@@ -101,13 +64,21 @@ export function HomeArticles() {
           </button>
         </div>
       </div>
-      <div className="home-articles__track" ref={trackRef}>
-        {articles.map((article) => (
-          <ArticleCard article={article} key={article.slug} />
-        ))}
-      </div>
+      {latestArticles.length > 0 ? (
+        <div className="home-articles__track" ref={trackRef}>
+          {latestArticles.map((article) => (
+            <InsightArticleCard article={article} className="home-article-card" key={article.slug} />
+          ))}
+        </div>
+      ) : (
+        <p className="home-articles__empty" role="status">
+          {articles === null
+            ? 'The latest articles are unavailable right now. Please try again later.'
+            : 'There are no published articles yet.'}
+        </p>
+      )}
       <div className="home-articles__footer">
-        <Link href="/insights" className="text-link">
+        <Link href="/blogs" className="text-link">
           View all blogs <PhosphorArrowRight size={16} aria-hidden="true" />
         </Link>
       </div>
