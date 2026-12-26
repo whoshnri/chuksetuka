@@ -15,7 +15,7 @@ export type InsightArticle = {
 }
 
 export const insightCategories = [
-  { label: "DEI&B strategy", slug: "dei-b-strategy" },
+  { label: "Inclusion strategy", slug: "dei-b-strategy" },
   { label: "Inclusive leadership", slug: "inclusive-leadership" },
   { label: "Accessibility", slug: "accessibility" },
   { label: "Psychological safety", slug: "psychological-safety" },
@@ -27,7 +27,7 @@ export const insightArticles: InsightArticle[] = [
   {
     slug: "why-your-inclusion-strategy-stalls-after-the-launch",
     title: "Why your inclusion strategy stalls after the launch",
-    category: "DEI&B strategy",
+    category: "Inclusion strategy",
     categorySlug: "dei-b-strategy",
     date: "2 October 2026",
     minutes: 8,
@@ -93,7 +93,7 @@ export const insightArticles: InsightArticle[] = [
   {
     slug: "measuring-belonging-without-turning-people-into-data-points",
     title: "Measuring belonging without turning people into data points",
-    category: "DEI&B strategy",
+    category: "Inclusion strategy",
     categorySlug: "dei-b-strategy",
     date: "21 August 2026",
     minutes: 6,

@@ -9,7 +9,7 @@ const assets = {
   speaking: '/assets/founder-audience.jpg',
 }
 
-const livedExperienceCopy = `Hi, I’m Chuks Etuka. I am a DEI&B (Diversity, Equity, Inclusion and Belonging) leader, speaker, and strategist with 20+ years under my belt working across social justice, charity, public and private sectors.`
+const livedExperienceCopy = `Hi, I’m Chuks Etuka. I am a diversity, equity, inclusion and belonging leader, speaker, and strategist with 20+ years under my belt working across social justice, charity, public and private sectors.`
 
 function IntroSection() {
   return (
@@ -20,8 +20,8 @@ function IntroSection() {
         </h1>
       </div>
       <p className="intro-copy !mx-auto !max-w-4xl !text-base !leading-8 sm:!text-lg">
-        Hi, I’m Chuks and I am here to make Diversity, Equity, Inclusion &amp; Belonging (DEI&amp;B) make sense…so you can make a real difference (and not just a really long policy document no one reads).<br />
-        Let’s be honest, Diversity, Equity, Inclusion &amp; Belonging can sometimes feel like a minefield of buzzwords, uncomfortable truths, or a never-ending to-do list. I get it. That’s why I am here to meet you where you are (yes, even if that’s somewhere between “we had a DEI&amp;B lunch-and-learn once” and “we’re rewriting the whole handbook”). I am building a values-driven consultancy that helps organisations move beyond the tick boxes and towards building workplaces where actual humans feel seen, heard, and like they belong. That’s the sweet spot.
+        Hi, I’m Chuks and I am here to make diversity, equity, inclusion and belonging make sense…so you can make a real difference (and not just a really long policy document no one reads).<br />
+        Let’s be honest, this work can sometimes feel like a minefield of buzzwords, uncomfortable truths, or a never-ending to-do list. I get it. That’s why I am here to meet you where you are (yes, even if that’s somewhere between “we had an inclusion workshop once” and “we’re rewriting the whole handbook”). I am building a values-driven consultancy that helps organisations move beyond the tick boxes and towards building workplaces where actual humans feel seen, heard, and like they belong. That’s the sweet spot.
       </p>
     </section>
   )
@@ -34,7 +34,7 @@ function AboutCopy() {
         Backed by lived experience and led with strategic know-how, I’m not just here to challenge bias, I am here to reshape the systems that let it thrive in the first place. Together, we can build the confidence, culture, and community that makes equity more than just a nice word on the wall.
       </p>
       <p>
-        Whether you’re a startup dipping your toe into the DEI&amp;B waters or a seasoned changemaker looking to go deeper, let me walk with you with curiosity, compassion, and the occasional well-timed “have you really thought about that?”
+        Whether you’re a startup taking its first steps towards inclusion or a seasoned changemaker looking to go deeper, let me walk with you with curiosity, compassion, and the occasional well-timed “have you really thought about that?”
       </p>
       <p>
         Because at the end of the day, inclusion isn’t about perfection, it’s about progress (and a little humour never hurts either).
@@ -73,7 +73,7 @@ function ProfessionalExperience() {
         Professional experience
       </h2>
       <p className="professional-experience__copy">
-        For over 20 years, I’ve been deep in the trenches (and occasionally the boardroom), working across the social justice, charity, public, and private sectors. I’ve led, listened, learned and let’s be honest, occasionally rolled my eyes at well-meaning “diversity days” with zero follow-through. From my early days in frontline work to navigating the wild world of leadership, I’ve coached teams, guided strategic shake-ups, built inclusive frameworks, and designed DEI&amp;B strategies that are less buzzword, more blueprint. I’ve co-created mentoring schemes, built peer-led support networks, challenged inequity wherever it shows up (yes, even in the office kitchen), and hosted the kind of honest, sometimes awkward conversations that spark actual change. These days, I partner with organisations who are ready to retire the tick-box approach and actually do the work. Whether it’s through lived experience-led workshops, keynote talks, strategy sessions or leadership coaching. I bring both head and heart (plus a few bad jokes) to the table. Because real inclusion isn’t a poster in the breakroom or a one-off training. It’s a daily practice and a culture shift. So, if you’re ready to stop saying “we should do something” and start doing something, I’m all in.
+        For over 20 years, I’ve been deep in the trenches (and occasionally the boardroom), working across the social justice, charity, public, and private sectors. I’ve led, listened, learned and let’s be honest, occasionally rolled my eyes at well-meaning “diversity days” with zero follow-through. From my early days in frontline work to navigating the wild world of leadership, I’ve coached teams, guided strategic shake-ups, built inclusive frameworks, and designed inclusion strategies that are less buzzword, more blueprint. I’ve co-created mentoring schemes, built peer-led support networks, challenged inequity wherever it shows up (yes, even in the office kitchen), and hosted the kind of honest, sometimes awkward conversations that spark actual change. These days, I partner with organisations who are ready to retire the tick-box approach and actually do the work. Whether it’s through lived experience-led workshops, keynote talks, strategy sessions or leadership coaching. I bring both head and heart (plus a few bad jokes) to the table. Because real inclusion isn’t a poster in the breakroom or a one-off training. It’s a daily practice and a culture shift. So, if you’re ready to stop saying “we should do something” and start doing something, I’m all in.
       </p>
       <figure className="speaking-photo !rounded-lg">
         <Image
@@ -115,7 +115,7 @@ export default function FounderPage() {
         <LivedExperience />
         <ProfessionalExperience />
         <PulseCard />
-        <PageCta className="page-cta--fancy-teal" title="Impressed? Want to work with me?" description="Tell me where your organisation is today, and we’ll work out the next step together." primaryLabel="Book a call" primaryHref="/book-a-call" />
+        <PageCta className="page-cta--fancy-teal" title="Impressed? Want to work with me?" description="Tell me where your organisation is today, and we’ll work out the next step together." primaryLabel="Book a discovery call" primaryHref="/book-a-call" />
       </div>
     </SiteShell>
   )

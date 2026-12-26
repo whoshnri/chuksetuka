@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import {
   ArrowRight,
@@ -53,6 +53,7 @@ export function ArticleEngagement({
   const [shareOpen, setShareOpen] = useState(false);
   const [shareUrl, setShareUrl] = useState("");
   const [linkCopied, setLinkCopied] = useState(false);
+  const reducedMotion = useReducedMotion() ?? false;
   const shareTriggerRef = useRef<HTMLButtonElement>(null);
   const closeShareRef = useRef<HTMLButtonElement>(null);
   const commentTriggerRef = useRef<HTMLButtonElement>(null);
@@ -285,9 +286,9 @@ export function ArticleEngagement({
         {commentOpen && (
           <motion.div
             className="fixed inset-0 z-[120] flex items-center justify-center overflow-hidden overscroll-contain bg-[#101b1b]/55 p-4 backdrop-blur-sm"
-            initial={{ opacity: 0 }}
+            initial={reducedMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            exit={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
             onMouseDown={(event) => {
               if (event.target === event.currentTarget) setCommentOpen(false);
             }}
@@ -308,10 +309,10 @@ export function ArticleEngagement({
                   event.stopPropagation();
                 }
               }}
-              initial={{ opacity: 0, y: 18, scale: 0.98 }}
+              initial={reducedMotion ? false : { opacity: 0, y: 18, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 10, scale: 0.98 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              exit={reducedMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 10, scale: 0.98 }}
+              transition={{ duration: reducedMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="flex shrink-0 items-start justify-between gap-3">
                 <div className="flex flex-col gap-1">
@@ -427,9 +428,9 @@ export function ArticleEngagement({
         {shareOpen && (
           <motion.div
             className="fixed inset-0 z-[120] flex items-center justify-center bg-[#101b1b]/55 p-4 backdrop-blur-sm"
-            initial={{ opacity: 0 }}
+            initial={reducedMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            exit={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
             onMouseDown={(event) => {
               if (event.target === event.currentTarget) closeShare();
             }}
@@ -439,10 +440,10 @@ export function ArticleEngagement({
               aria-modal="true"
               aria-labelledby={`article-share-title-${slug}`}
               className="w-full max-w-md rounded-lg bg-white p-5 shadow-2xl sm:p-7"
-              initial={{ opacity: 0, y: 18, scale: 0.98 }}
+              initial={reducedMotion ? false : { opacity: 0, y: 18, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 10, scale: 0.98 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              exit={reducedMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 10, scale: 0.98 }}
+              transition={{ duration: reducedMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="mb-5 flex items-start justify-between gap-4">
                 <div className="flex flex-col gap-1">

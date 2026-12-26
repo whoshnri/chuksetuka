@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useState, type MouseEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { Menu, X } from 'lucide-react'
 
 type MobileHeaderProps = {
@@ -12,31 +12,25 @@ type MobileHeaderProps = {
 
 export function MobileHeader({ logoSrc, children }: MobileHeaderProps) {
   const [open, setOpen] = useState(false)
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    if (open) {
-      setVisible(true)
-      return
-    }
-    const timeout = window.setTimeout(() => setVisible(false), 520)
-    return () => window.clearTimeout(timeout)
-  }, [open])
+  const triggerRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') setOpen(false)
+      if (event.key === 'Escape' && open) {
+        setOpen(false)
+        triggerRef.current?.focus()
+      }
     }
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
-  }, [])
+  }, [open])
 
   useEffect(() => {
-    if (!visible) return
-    const prev = document.body.style.overflow
+    if (!open) return
+    const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    return () => { document.body.style.overflow = prev }
-  }, [visible])
+    return () => { document.body.style.overflow = previousOverflow }
+  }, [open])
 
   function handleNavClick(event: MouseEvent<HTMLDivElement>) {
     if ((event.target as HTMLElement).closest('a')) setOpen(false)
@@ -48,19 +42,22 @@ export function MobileHeader({ logoSrc, children }: MobileHeaderProps) {
         <Image alt="Chuks Etuka Consulting" height={64} src={logoSrc} width={129} />
       </Link>
       <button
+        ref={triggerRef}
         type="button"
         className="mobile-menu__trigger"
         aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
         aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
+        aria-controls="mobile-site-navigation"
+        onClick={() => setOpen((value) => !value)}
       >
-        {open ? <X size={28} strokeWidth={3} /> : <Menu size={30} strokeWidth={3} />}
+        {open ? <X size={28} aria-hidden="true" /> : <Menu size={30} aria-hidden="true" />}
       </button>
-      {visible && (
+      {open && (
         <div
-          className={`mobile-menu__panel${open ? ' mobile-menu__panel--open' : ' mobile-menu__panel--closing'}`}
+          id="mobile-site-navigation"
+          className="mobile-menu__panel mobile-menu__panel--open"
           onClick={handleNavClick}
-          data-lenis-prevent
+
         >
           <div className="mobile-menu__inner">
             {children}

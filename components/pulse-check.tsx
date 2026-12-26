@@ -9,7 +9,7 @@ import {
   type FormEvent,
 } from "react";
 import Link from "next/link";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { jsPDF } from "jspdf";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, DownloadSimple, Minus, Plus } from "./phosphor-icons";
@@ -263,6 +263,7 @@ function getCombinationAnalysis(category: string, answerIndexes: number[]) {
 
 function ResultsAccordion({ items, answers }: { items: Pick<CategoryScore, "category">[]; answers: Record<number, number> }) {
   const id = useId();
+  const reducedMotion = useReducedMotion() ?? false;
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -272,7 +273,7 @@ function ResultsAccordion({ items, answers }: { items: Pick<CategoryScore, "cate
         const panelId = `${id}-area-${index}`;
         return (
           <article
-            className={`rounded-lg px-5 transition-colors duration-500 ${open ? "bg-brand-teal-soft" : "bg-[#f1f4f4]"}`}
+            className={`rounded-lg px-5 ${reducedMotion ? "" : "transition-colors duration-500"} ${open ? "bg-brand-teal-soft" : "bg-[#f1f4f4]"}`}
             key={item.category}
           >
             <button
@@ -296,7 +297,7 @@ function ResultsAccordion({ items, answers }: { items: Pick<CategoryScore, "cate
                     rotate: open ? 90 : 0,
                     scale: open ? 0.75 : 1,
                   }}
-                  transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: reducedMotion ? 0 : 0.36, ease: [0.16, 1, 0.3, 1] }}
                 >
                   <Plus size={21} />
                 </motion.span>
@@ -307,7 +308,7 @@ function ResultsAccordion({ items, answers }: { items: Pick<CategoryScore, "cate
                     rotate: open ? 0 : -90,
                     scale: open ? 1 : 0.75,
                   }}
-                  transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: reducedMotion ? 0 : 0.36, ease: [0.16, 1, 0.3, 1] }}
                 >
                   <Minus size={21} />
                 </motion.span>
@@ -316,13 +317,14 @@ function ResultsAccordion({ items, answers }: { items: Pick<CategoryScore, "cate
             <motion.div
               id={panelId}
               aria-hidden={!open}
+              inert={!open}
               initial={false}
               animate={open ? "open" : "closed"}
               variants={{
                 open: { height: "auto", opacity: 1 },
                 closed: { height: 0, opacity: 0 },
               }}
-              transition={{ duration: 0.56, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: reducedMotion ? 0 : 0.56, ease: [0.16, 1, 0.3, 1] }}
               className="overflow-hidden"
             >
                 <div className="flex flex-col gap-5 pb-5 pr-10">
@@ -372,6 +374,10 @@ export function PulseCheck() {
   const [emailError, setEmailError] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const [showEmailModal, setShowEmailModal] = useState(false);
+  const [resultsEmail, setResultsEmail] = useState("");
+  const [resultsEmailSending, setResultsEmailSending] = useState(false);
+  const [resultsEmailError, setResultsEmailError] = useState("");
+  const [resultsEmailMessage, setResultsEmailMessage] = useState("");
   const [urlStateReady, setUrlStateReady] = useState(false);
   const flowHeadingRef = useRef<HTMLHeadingElement>(null);
 
@@ -439,11 +445,7 @@ export function PulseCheck() {
 
   useEffect(() => {
     flowHeadingRef.current?.focus({ preventScroll: true });
-    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)")
-      .matches
-      ? "auto"
-      : "smooth";
-    window.scrollTo({ top: 0, behavior });
+    window.scrollTo({ top: 0, behavior: "auto" });
   }, [step, resultsStage]);
 
   useEffect(() => {
@@ -521,10 +523,6 @@ export function PulseCheck() {
       window.sessionStorage.setItem("pulse-check-email", email.trim().toLowerCase());
       setSubscribed(true);
       if (resultsStage === "email-gate") setResultsStage("ready");
-      if (showEmailModal) {
-        setShowEmailModal(false);
-        window.setTimeout(() => emailResults(), 150);
-      }
     } catch {
       setEmailError("Signup is temporarily unavailable. Please try again.");
     } finally {
@@ -735,8 +733,8 @@ export function PulseCheck() {
     write("A = 1 point · B = 2 points · C = 3 points · D = 4 points. Maximum score: 40.", 9, [75, 83, 81], { gap: 5 });
     write("Your score is useful. But it's only the starting point. A self-assessment tells you what you think is happening. A proper diagnostic explores what is actually happening.", 10, [23, 21, 20], { bold: true, gap: 4 });
     write("Want to go deeper?", 15, [23, 104, 108], { bold: true, gap: 3 });
-    write("Chuks Etuka Consulting can help you move from insight to action. I work with organisations to decode DEI, build trust and boost impact through practical EDI strategies, accessibility assessments, inclusive leadership, policy review, training and organisational culture work.", 9, [75, 83, 81], { gap: 4 });
-    writeLink("Book a FREE 30-minute Inclusion Discovery Call", `${window.location.origin}/book-a-call`);
+    write("Chuks Etuka Consulting can help you move from insight to action through practical inclusion strategies, accessibility assessments, inclusive leadership, policy review, training and culture change.", 9, [75, 83, 81], { gap: 4 });
+    writeLink("Book a free 30-minute discovery call", `${window.location.origin}/book-a-call`);
     writeLink("Send me a message", `${window.location.origin}/contact`);
     const pageCount = doc.getNumberOfPages();
     for (let page = 1; page <= pageCount; page += 1) {
@@ -754,18 +752,43 @@ export function PulseCheck() {
     );
   }
 
-  function emailResults() {
-    const body = [
-      `My Inclusion Pulse Check result: ${band.name} (${totalScore}/40)`,
-      band.message,
-      "",
-      ...categoryScores.map(
-        (result) => `${result.category}: ${result.score}/${result.total}`,
-      ),
-      "",
-      "A conversation starter, not a verdict. Choose one practical action and agree who will own it.",
-    ].join("\n");
-    window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("My Inclusion Pulse Check results")}&body=${encodeURIComponent(body)}`;
+  async function emailResults(recipient: string, website = "") {
+    if (resultsEmailSending) return;
+    setResultsEmailSending(true);
+    setResultsEmailError("");
+    setResultsEmailMessage("");
+    try {
+      const response = await fetch("/api/pulse-check/results-email", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: recipient.trim().toLowerCase(),
+          score: totalScore,
+          categories: categoryScores,
+          website,
+        }),
+      });
+      const result = await response.json().catch(() => ({})) as { error?: string };
+      if (!response.ok) {
+        setResultsEmailError(result.error || "Your results email could not be sent. Please try again.");
+        return;
+      }
+      setResultsEmailMessage("Your results are on their way. This one-time email does not sign you up to the mailing list.");
+      setResultsEmail("");
+      setShowEmailModal(false);
+    } catch {
+      setResultsEmailError("Your results email could not be sent. Please try again.");
+    } finally {
+      setResultsEmailSending(false);
+    }
+  }
+
+  function handleEmailResults(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (resultsEmailSending) return;
+    const form = new FormData(event.currentTarget);
+    void emailResults(resultsEmail, (form.get("website") || "").toString());
   }
 
   const lowestQuestion = questions.reduce<{ category: string; answer: number } | null>(
@@ -901,7 +924,7 @@ export function PulseCheck() {
               return (
                 <label
                   htmlFor={`pulse-answer-${index}`}
-                  className={`group flex min-h-16 cursor-pointer items-center gap-4 rounded-lg border px-4 py-4 text-base leading-6 transition duration-150 hover:-translate-y-px focus-within:ring-2 focus-within:ring-brand-action focus-within:ring-offset-2 ${selected ? "border-brand-teal-ink bg-brand-teal-ink text-white" : "border-[#d7dfde] bg-white text-[#303635] hover:border-accent hover:bg-brand-teal-soft"}`}
+                  className={`pulse-answer-option group flex min-h-16 cursor-pointer items-center gap-4 rounded-lg border px-4 py-4 text-base leading-6 transition-[background-color,border-color,color,box-shadow] duration-150 ${selected ? "pulse-answer-option--selected border-[#0a66c2] bg-[#eaf3ff] text-[#172b4d] ring-2 ring-[#0a66c2] ring-offset-2" : "border-[#d7dfde] bg-white text-[#303635] hover:border-[#b8d6f0] hover:bg-[#f1f7fd]"}`}
                   key={option}
                 >
                   <input
@@ -914,9 +937,36 @@ export function PulseCheck() {
                     onChange={() =>
                       setAnswers((current) => ({ ...current, [step]: index }))
                     }
+                    onKeyDown={(event) => {
+                      const movesForward =
+                        event.key === "ArrowRight" || event.key === "ArrowDown";
+                      const movesBackward =
+                        event.key === "ArrowLeft" || event.key === "ArrowUp";
+
+                      if (movesForward || movesBackward) {
+                        const direction = movesForward ? 1 : -1;
+                        event.preventDefault();
+                        const radios = Array.from(
+                          event.currentTarget
+                            .closest("fieldset")
+                            ?.querySelectorAll<HTMLInputElement>('input[type="radio"]') ?? [],
+                        );
+                        const currentIndex = radios.indexOf(event.currentTarget);
+                        if (currentIndex >= 0 && radios.length > 0) {
+                          const nextIndex =
+                            (currentIndex + direction + radios.length) % radios.length;
+                          radios[nextIndex]?.focus();
+                        }
+                        return;
+                      }
+
+                      if (event.key !== " ") return;
+                      event.preventDefault();
+                      setAnswers((current) => ({ ...current, [step]: index }));
+                    }}
                   />
                   <span
-                    className={`grid size-9 shrink-0 place-items-center rounded-lg border text-sm font-semibold transition-colors ${selected ? "border-white bg-white text-brand-teal-ink" : "border-[#b9c7c5] text-brand-teal-ink group-hover:border-accent group-hover:text-accent"}`}
+                    className={`peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#173f42] grid size-9 shrink-0 place-items-center rounded-lg border text-sm font-semibold transition-colors ${selected ? "border-[#0a66c2] bg-[#0a66c2] text-white" : "border-[#b9c7c5] text-brand-teal-ink group-hover:border-[#0a66c2] group-hover:text-[#0a66c2]"}`}
                   >
                     {String.fromCharCode(65 + index)}
                   </span>
@@ -1030,15 +1080,20 @@ export function PulseCheck() {
             to your report.
           </p>
         </form>
-        <div className="flex flex-col items-center gap-3 border-t border-[#e2e8e7] pt-5">
+        <div className="flex flex-col items-start gap-3 border-t border-[#e2e8e7] pt-5">
           <Button
             type="button"
             variant="outline"
             size="lg"
-            onClick={() => setResultsStage("ready")}
-            className="!rounded-lg cursor-pointer"
+            onClick={() => {
+              setEmail("");
+              setEmailConsent(false);
+              setEmailError("");
+              setResultsStage("ready");
+            }}
+            className="!w-fit !rounded-lg !border-[#17686c] !bg-[#17686c] !font-semibold !text-white shadow-sm cursor-pointer hover:!border-[#10585c] hover:!bg-[#10585c]"
           >
-            Skip, show my results without signing up
+            Skip signup and show my results
           </Button>
           <button
             type="button"
@@ -1144,19 +1199,18 @@ export function PulseCheck() {
               diagnostic explores what is actually happening.
             </p>
             <p className="m-0 max-w-3xl text-sm leading-6 text-white/90">
-              Chuks Etuka Consulting can help you move from insight to action.
-              I work with organisations to decode DEI, build trust and boost
-              impact through practical EDI strategies, accessibility
+              Chuks Etuka Consulting can help you move from insight to action
+              through practical inclusion strategies, accessibility
               assessments, inclusive leadership, policy review, training and
-              organisational culture work.
+              culture change.
             </p>
             <p className="m-0 text-sm font-semibold leading-6 text-white">
-              Book a FREE 30-minute Inclusion Discovery Call.
+              Book a free 30-minute discovery call.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link href="/book-a-call" className="fancy-button rounded-lg cursor-pointer">
-              Book my free call <ArrowRight size={16} aria-hidden="true" />
+              Book my free discovery call <ArrowRight size={16} aria-hidden="true" />
             </Link>
             <Link href="/contact" className="inline-flex items-center gap-2 font-sans text-sm font-semibold text-white underline decoration-white/60 underline-offset-4 transition hover:decoration-white">
               Send me a message <ArrowRight size={16} aria-hidden="true" />
@@ -1193,18 +1247,24 @@ export function PulseCheck() {
             <Button
               type="button"
               variant="outline"
+              disabled={resultsEmailSending}
               onClick={() => {
+                setResultsEmailError("");
+                setResultsEmailMessage("");
                 if (subscribed && email) {
-                  emailResults();
+                  void emailResults(email);
                 } else {
+                  setResultsEmail("");
                   setShowEmailModal(true);
                 }
               }}
               className="!rounded-lg !border-white/50 !bg-transparent !text-white hover:!bg-white/10 cursor-pointer"
             >
-              Send me my results
+              {resultsEmailSending ? "Sending…" : "Send me my results"}
             </Button>
           </div>
+          {resultsEmailMessage && <p role="status" className="m-0 text-sm text-white/90">{resultsEmailMessage}</p>}
+          {resultsEmailError && !showEmailModal && <p role="alert" className="m-0 text-sm text-red-200">{resultsEmailError}</p>}
         </section>
       </div>
 
@@ -1227,41 +1287,33 @@ export function PulseCheck() {
               Email your results
             </h2>
             <p className="m-0 mt-2 text-sm leading-6 text-[#555d5c]">
-              Enter your email to receive your results and practical follow-up
-              guidance. Your email is also added as a watermark to downloaded
-              reports.
+              Enter your email to receive a one-time copy of your results. This
+              email address is not saved or added to the mailing list; only
+              opted-in Pulse Check signups are used as report watermarks.
             </p>
-            <form onSubmit={handleSubscribe} className="mt-5 flex flex-col gap-4">
+            <form onSubmit={handleEmailResults} className="mt-5 flex flex-col gap-4">
               <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden" />
+              <label className="sr-only" htmlFor="pulse-results-email">Email address</label>
               <input
+                id="pulse-results-email"
                 type="email"
                 name="email"
                 autoComplete="email"
                 required
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
+                value={resultsEmail}
+                onChange={(event) => setResultsEmail(event.target.value)}
                 placeholder="you@organisation.com"
                 className="min-h-12 w-full rounded-lg border border-[#bfcac8] bg-white px-4 text-base text-[#171514] outline-none placeholder:text-[#7a8280] focus:border-brand-action focus:ring-2 focus:ring-brand-action/20"
               />
-              <label className="flex cursor-pointer items-start gap-3 text-sm leading-6 text-[#555d5c]">
-                <input
-                  type="checkbox"
-                  name="modal-email-consent"
-                  required
-                  checked={emailConsent}
-                  onChange={(event) => setEmailConsent(event.target.checked)}
-                  className="mt-1 size-4 shrink-0 accent-[#17686c]"
-                />
-                <span>I agree to receive my results and related follow-up emails. I can unsubscribe at any time.</span>
-              </label>
+              <p className="m-0 text-sm leading-6 text-[#555d5c]">We’ll send this report once. Your address won’t be saved or added to a mailing list.</p>
               <div className="flex flex-wrap items-center gap-3">
                 <Button
                   type="submit"
                   size="lg"
-                  disabled={emailSubmitting}
+                  disabled={resultsEmailSending}
                   className="!rounded-lg cursor-pointer fancy-button"
                 >
-                  {emailSubmitting ? "Adding you…" : "Send my results"} <ArrowRight data-icon="inline-end" />
+                  {resultsEmailSending ? "Sending…" : "Email my results"} <ArrowRight data-icon="inline-end" />
                 </Button>
                 <button
                   type="button"
@@ -1271,7 +1323,7 @@ export function PulseCheck() {
                   Cancel
                 </button>
               </div>
-              {emailError && <p role="alert" className="m-0 text-sm text-red-700">{emailError}</p>}
+              {resultsEmailError && <p role="alert" className="m-0 text-sm text-red-700">{resultsEmailError}</p>}
             </form>
           </div>
         </div>

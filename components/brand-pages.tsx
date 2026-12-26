@@ -4,7 +4,7 @@ import { Check } from "lucide-react";
 import { ArrowRight, Scales, Target, UsersThree } from "./phosphor-icons";
 import { ScrollQuote } from "./scroll-quote";
 import { MasterclassFeature } from "./masterclass-feature";
-import { HeroImageReveal } from "./hero-image-reveal";
+import { HomeMasterclassFeature } from "./hero-image-reveal";
 import { HomeArticles } from "./home-articles";
 import { SiteShell } from "./site-shell";
 import { Shape } from "./shape";
@@ -30,7 +30,7 @@ const homeServices = [
   },
   {
     label: "Strategy",
-    title: "DEI&B strategy development",
+    title: "Inclusion strategy development",
     copy: "No off-the-shelf solutions. Strategies co-created to reflect your culture, your people and your goals.",
   },
   {
@@ -100,14 +100,14 @@ const serviceRows = [
     id: "strategy",
     image: paperAssets.serviceStrategy,
     alt: "Inclusive strategy workshop notes on a table",
-    title: "DEI&B strategy development",
+    title: "Inclusion strategy development",
     copy: "Good intentions won’t dismantle structural inequity on their own. I help you move from talking about change to making it, in a way that is practical and measurable.",
     listTitle: "What I can help with",
     items: [
-      "DEI&B audits and discovery",
+      "Inclusion reviews and priority-setting",
       "Policy and process reviews",
       "Vision and values alignment",
-      "Strategic planning with KPIs and governance",
+      "Strategic planning with clear measures and accountability",
       "Comms and change management support",
     ],
   },
@@ -165,8 +165,8 @@ const masterclassModules = {
 const bookingSteps = [
   {
     mark: "A",
-    title: "Scoping call",
-    copy: "A short conversation to understand your team’s challenges and make sure the workshop is the right fit.",
+    title: "Discovery call",
+    copy: "A short conversation to understand your team’s challenges and make sure the workshop is the right fit."
   },
   {
     mark: "B",
@@ -202,20 +202,20 @@ export async function HomePage() {
         <div className="home-hero__top">
           <div className="home-hero__copy">
             <h1 id="home-title">
-              Decode DEI.
+              Decode inclusion.
               <br />
               Build trust.
               <br />
               Boost impact.
             </h1>
             <p>
-              DEI&amp;B (Diversity, Equity, Inclusion and Belonging) cannot be solved with a policy alone. Ticking boxes
+              Diversity, equity, inclusion and belonging cannot be solved with a policy alone. Ticking boxes
               do not fix culture or power imbalances. I help organisations turn
               good intentions into tangible action.
             </p>
             <div className="action-row">
               <ActionLink href="/book-a-call" variant="orange">
-                Book a call
+                Book a discovery call
               </ActionLink>
               <ActionLink href="/services" variant="text">
                 Explore services
@@ -237,13 +237,12 @@ export async function HomePage() {
         <div className="split-section__copy">
           <h2>Lived experience, turned into structural change.</h2>
           <p>
-            Hi, I’m Chuks Etuka. I am a DEI&amp;B (Diversity, Equity, Inclusion
-            and Belonging) leader, speaker, and strategist with 20+ years under
+            Hi, I’m Chuks Etuka. I am a diversity, equity, inclusion and belonging leader, speaker, and strategist with 20+ years under
             my belt working across social justice, charity, public and private
             sectors.
           </p>
           <p>
-            Basically, I’ve been around the block (and probably redesigned a few
+            I’ve been around the block (and probably redesigned a few
             ramps while I was at it). As a proud Black man living with a
             disability, I do not get to "opt out" of conversations about race,
             inclusion or accessibility. My very existence is the conversation.
@@ -299,13 +298,13 @@ export async function HomePage() {
           <p className="eyebrow">How I work</p>
           <h2>I turn good intentions into tangible action.</h2>
           <ActionLink href="/book-a-call" variant="orange">
-            Let&apos;s talk about what can change
+            Book a discovery call
           </ActionLink>
         </div>
         <div className="impact-grid">
           <article className="impact-card">
             <span>01</span>
-            <h3>I decode DEI&amp;B</h3>
+            <h3>I make inclusion practical</h3>
             <p>
               I make equity and inclusion easier to understand, with practical
               guidance you can put to work.
@@ -337,7 +336,7 @@ export async function HomePage() {
         className="bg-[#ea7f2e]!"
       />
 
-      <HeroImageReveal />
+      <HomeMasterclassFeature />
 
       <HomeArticles articles={latestArticles} />
 
@@ -354,11 +353,11 @@ export async function HomePage() {
 const homeFaqs: [string, string][] = [
   [
     "What does Chuks Etuka Consulting do?",
-    "We help organisations turn good intentions about DEI&B (Diversity, Equity, Inclusion and Belonging) into meaningful action. From training and strategy to accessibility audits and inclusive leadership coaching.",
+    "We help organisations turn good intentions about diversity, equity, inclusion and belonging into meaningful action. From training and strategy to accessibility audits and inclusive leadership coaching.",
   ],
   [
     "Who do you work with?",
-    "Charities, local authorities, schools, community organisations, social enterprises, SMEs and other purpose-driven businesses. You don't need a dedicated DEI&B (Diversity, Equity, Inclusion and Belonging) department to start the conversation.",
+    "Charities, local authorities, schools, community organisations, social enterprises, small and medium-sized businesses, and other purpose-driven organisations. You don't need a dedicated inclusion team to start the conversation.",
   ],
   [
     "Can training be tailored to our organisation?",
@@ -370,7 +369,7 @@ const homeFaqs: [string, string][] = [
   ],
   [
     "How do we get started?",
-    "Book a free 30-minute scoping call. We'll explore your priorities and work out the right next step together, no commitment required.",
+    "Book a free 30-minute discovery call. We'll explore your priorities and work out the right next step together, no commitment required.",
   ],
 ];
 
@@ -379,12 +378,12 @@ export function AboutPage() {
     <SiteShell activePage="about" className="about-page">
       <PageIntro
         eyebrow="About me"
-        title="Making DEI&amp;B make sense, so you can make a real difference."
+        title="Making inclusion make sense, so you can make a real difference."
         description="I help organisations move beyond the tick boxes and towards workplaces where people feel seen, heard and like they belong."
       >
         <div className="action-row">
           <ActionLink href="/book-a-call" variant="orange">
-            Book a call
+            Book a discovery call
           </ActionLink>
           <ActionLink href="/founder" variant="text">
             Meet Chuks
@@ -395,7 +394,7 @@ export function AboutPage() {
       <section className="challenge-section">
         <SectionHeading
           title="What many organisations are realising right now."
-          description="DEI&amp;B can’t be solved with a policy alone. That’s why clients come to Chuks Etuka Consulting."
+          description="Diversity, equity, inclusion and belonging take more than a policy. I help organisations turn those commitments into everyday practice."
         />
         <div className="challenge-grid">
           {challenges.map((challenge, index) => (
@@ -444,7 +443,7 @@ export function AboutPage() {
             </div>
           </article>
           <article className="service-card">
-            <h3>DEI&amp;B strategy development</h3>
+            <h3>Inclusion strategy development</h3>
             <p>
               Frameworks that are practical, measurable and grounded in
               real-world impact, co-created with your organisation.
@@ -472,7 +471,7 @@ export function AboutPage() {
         <PageCta
           className="page-cta--home-card"
           title="Let’s make belonging real, not just a line in the mission statement."
-          description="Book a call to talk through where you are and where you want to be."
+          description="Book a discovery call to talk through where you are and where you want to be."
         />
       </div>
     </SiteShell>
@@ -484,12 +483,12 @@ export function ServicesPage() {
     <SiteShell activePage="services" className="services-page">
       <PageIntro
         eyebrow="Services"
-        title="DEI&amp;B training, strategy and leadership support."
+        title="Diversity, equity, inclusion and belonging training, strategy and leadership support."
         description="I don’t do off-the-shelf solutions. Everything is tailored to your context, your people and your goals."
       >
         <div className="action-row">
           <ActionLink href="/book-a-call" variant="orange">
-            Book a call
+            Book a discovery call
           </ActionLink>
           <ActionLink href="/contact" variant="text">
             Send me a message
@@ -556,7 +555,7 @@ export function MasterclassPage() {
       "No. They’ll feel stretched, in a way that builds capability, not defensiveness.",
     ],
     [
-      "We’ve already done DEI training. Is this different?",
+      "We’ve already had diversity and inclusion training. Is this different?",
       "Yes. This is about behaviour and decision-making, not definitions you forget by Tuesday.",
     ],
     [
@@ -578,18 +577,18 @@ export function MasterclassPage() {
             inclusive culture.
           </h1>
           <p>
-            A workshop for SME leaders, local authorities, education
-            institutions and teams who are tired of "doing DEI" and want to
+            A workshop for small and medium-sized business leaders, local authorities, education
+            institutions and teams who are tired of treating inclusion as a tick-box and want to
             start doing inclusion properly.
           </p>
           <ActionLink href="/book-a-call" variant="orange">
-            Book a scoping call
+            Book a discovery call
           </ActionLink>
         </div>
         <figure className="masterclass-hero__photo shape shape-pear-tr">
           <Image
             src={paperAssets.masterclassHero}
-            alt="Chuks delivering a session with EDI Champions for Advance UK"
+            alt="Chuks delivering a session with equality, diversity and inclusion champions for Advance UK"
             fill
             priority
             sizes="(max-width: 980px) 100vw, 44vw"
@@ -639,7 +638,7 @@ export function MasterclassPage() {
               size={18}
               aria-hidden="true"
             />
-            <span>ERG leads carry unpaid emotional labour.</span>
+            <span>Employee resource group leads carry unpaid emotional labour.</span>
           </p>
           <p className="!flex !items-start !gap-3 !border-0 !bg-transparent !px-0 !py-4">
             <ArrowRight
@@ -662,7 +661,7 @@ export function MasterclassPage() {
         <SectionHeading
           eyebrow="The practical toolkit"
           title="A practical toolkit for an inclusive culture."
-          description="This is not a tick-box DEI workshop. It is a practical, honest experience that helps you and your team:"
+          description="This is not a tick-box diversity and inclusion workshop. It is a practical, honest experience that helps you and your team:"
         />
         <div className="toolkit-grid !flex !flex-col !items-start !gap-0">
           <article className="toolkit-card !sticky !top-[120px] !z-[1] !mt-0 !w-[calc(100%_-_32px)] !grid !grid-cols-[56px_minmax(0,1fr)] !items-start !gap-5 !border-0 !rounded-lg !p-[38px_10%_66px_8%] !bg-[var(--brand-teal-ink)] !text-white max-[640px]:!top-[88px] max-[640px]:!w-full max-[640px]:!min-h-0 max-[640px]:!p-[30px_12%_56px_8%] max-[640px]:!grid-cols-[48px_minmax(0,1fr)]">
@@ -830,7 +829,7 @@ export function MasterclassPage() {
             brilliant staff.
           </p>
           <ActionLink href="/book-a-call" variant="orange">
-            Book a call
+            Book a discovery call
           </ActionLink>
         </div>
         <dl>

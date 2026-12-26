@@ -54,7 +54,7 @@ export function MasterclassFeature() {
         <div className="masterclass-feature__content shape shape-pear-tl">
         <div className="masterclass-feature__copy">
           <h2>Stop panicking about saying the wrong thing.</h2>
-          <p>A practical workshop for SME leaders, local authorities, education institutions and teams who want to start doing inclusion properly.</p>
+          <p>A practical workshop for small and medium-sized business leaders, local authorities, education institutions and teams who want to make inclusion part of everyday practice.</p>
           <ActionLink href="/masterclass" variant="orange">View the masterclass</ActionLink>
         </div>
         <dl className="masterclass-feature__facts">

@@ -3,8 +3,8 @@ import { FAQPage } from "@/components/resources-pages"
 import { faqGroups } from "@/components/faq-data"
 
 export const metadata: Metadata = {
-  title: "Frequently Asked Questions — DEI&B Consultancy",
-  description: "Answers about DEI&B consultancy, diversity training, accessibility audits, inclusive leadership and working with Chuks Etuka Consulting.",
+  title: "Frequently Asked Questions — Inclusion Consultancy",
+  description: "Answers about inclusion consultancy, diversity training, accessibility audits, inclusive leadership and working with Chuks Etuka Consulting.",
   alternates: { canonical: "/faqs" },
 }
 

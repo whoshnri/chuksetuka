@@ -51,38 +51,39 @@ export function AccessibilityStatementPage() {
         <PageIntro eyebrow="Legal" title="Accessibility statement" description="Our commitment to making this website accessible to everyone." />
         <div className="mt-10 max-w-3xl space-y-8">
           <section>
-            <h2 className="m-0 font-sans text-xl font-semibold text-[#173f42] sm:text-2xl">Our commitment</h2>
+            <h2 className="m-0 font-sans text-xl font-semibold text-[#173f42] sm:text-2xl">Our commitment and current status</h2>
             <div className="mt-3 space-y-3 text-base leading-7 text-[#3f4848]">
-              <p className="m-0">Chuks Etuka Consulting is committed to ensuring digital accessibility for people with diverse abilities. We continually improve the user experience for everyone and apply the relevant accessibility standards.</p>
+              <p className="m-0">Chuks Etuka Consulting wants this website to be usable by as many people as possible. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA. The website has not yet had a full independent accessibility audit, so we cannot claim that every page meets that standard. We are working to identify and fix barriers as the site develops.</p>
             </div>
           </section>
           <section>
-            <h2 className="m-0 font-sans text-xl font-semibold text-[#173f42] sm:text-2xl">Standards we follow</h2>
+            <h2 className="m-0 font-sans text-xl font-semibold text-[#173f42] sm:text-2xl">Ways to use the site</h2>
             <div className="mt-3 space-y-3 text-base leading-7 text-[#3f4848]">
-              <p className="m-0">We aim to conform to the Web Content Accessibility Guidelines (WCAG) 2.1 at Level AA. These guidelines explain how to make web content more accessible for people with disabilities and more user-friendly for everyone.</p>
-            </div>
-          </section>
-          <section>
-            <h2 className="m-0 font-sans text-xl font-semibold text-[#173f42] sm:text-2xl">What we do</h2>
-            <div className="mt-3 space-y-3 text-base leading-7 text-[#3f4848]">
-              <p className="m-0">We take the following measures to ensure accessibility: we include accessibility as part of our design and development process; we use semantic HTML, appropriate colour contrast and keyboard-navigable interfaces; and we provide text alternatives for non-text content.</p>
+              <ul className="m-0 list-disc space-y-2 pl-6">
+                <li>Use the “Skip to main content” link at the start of a page, or move through links and controls with your keyboard.</li>
+                <li>Use your browser or device settings to zoom, change colours or use a screen reader.</li>
+                <li>Choose gallery images with the labelled image buttons; gallery images do not advance automatically.</li>
+                <li>The site supports the reduced-motion preference provided by your operating system.</li>
+                <li>Contact form fields have visible labels, and meaningful images include text alternatives.</li>
+              </ul>
+              <p className="m-0">We do not currently provide an accessibility overlay such as Recite Me. We aim to make the site itself more accessible and compatible with the browser and assistive technology you already use.</p>
             </div>
           </section>
           <section>
             <h2 className="m-0 font-sans text-xl font-semibold text-[#173f42] sm:text-2xl">Known limitations</h2>
             <div className="mt-3 space-y-3 text-base leading-7 text-[#3f4848]">
-              <p className="m-0">Some third-party content embedded on this site, such as the Calendly booking widget, may not fully conform to our accessibility standards. We monitor these components and work with providers to improve accessibility where possible.</p>
+              <p className="m-0">The booking calendar is provided by Calendly. Its controls and accessibility are managed partly by that service, and may not work equally well with every assistive technology. The downloadable Pulse Check report may not be fully tagged for screen readers. If either creates a barrier, contact us and we will discuss another way to arrange a call or provide your results.</p>
             </div>
           </section>
           <section>
-            <h2 className="m-0 font-sans text-xl font-semibold text-[#173f42] sm:text-2xl">Feedback</h2>
+            <h2 className="m-0 font-sans text-xl font-semibold text-[#173f42] sm:text-2xl">Tell us about an accessibility issue</h2>
             <div className="mt-3 space-y-3 text-base leading-7 text-[#3f4848]">
-              <p className="m-0">We welcome your feedback on the accessibility of this website. If you encounter any barriers or have suggestions for improvement, please contact us at <a className="font-semibold text-[#bb4e19] underline-offset-4 hover:underline" href="mailto:info@chuksetukaconsulting.com">info@chuksetukaconsulting.com</a>.</p>
+              <p className="m-0">If you cannot use part of the site, need information in another format or have an accessibility suggestion, email <a className="font-semibold text-[#0f6e73] underline decoration-2 underline-offset-4 hover:text-[#0b5d62]" href="mailto:info@chuksetukaconsulting.com">info@chuksetukaconsulting.com</a>. Please tell us which page or feature you were using and what would help. We will do our best to respond and provide a suitable alternative.</p>
             </div>
           </section>
         </div>
         <p className="mt-10 border-t border-[#dce3e1] pt-6 text-sm leading-6 text-[#596362]">
-          Related: <Link className="font-semibold text-[#bb4e19] underline-offset-4 hover:underline" href="/privacy">Privacy policy</Link>.
+          Last reviewed 25 December 2026. Related: <Link className="font-semibold text-[#0f6e73] underline decoration-2 underline-offset-4 hover:text-[#0b5d62]" href="/privacy">Privacy policy</Link>.
         </p>
       </article>
     </SiteShell>

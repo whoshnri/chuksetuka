@@ -1,62 +1,25 @@
-'use client'
 
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
 import { ArrowRight } from './phosphor-icons'
 
 const quoteText = '“He doesn’t just talk about inclusion; he embodies it, and that presence gets people thinking differently.”'
 
 export function ScrollQuote() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const [progress, setProgress] = useState(0)
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (reducedMotion.matches) {
-      setProgress(1)
-      return
-    }
-
-    let frame = 0
-    const update = () => {
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => {
-        const section = sectionRef.current
-        if (!section) return
-        const rect = section.getBoundingClientRect()
-        const scrollDistance = section.offsetHeight - window.innerHeight
-        const travelled = Math.min(Math.max(-rect.top, 0), scrollDistance)
-        setProgress(scrollDistance > 0 ? travelled / scrollDistance : 1)
-      })
-    }
-
-    update()
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
-    }
-  }, [])
-
   return (
-    <section className="scroll-quote" ref={sectionRef} aria-label="A note from a partner">
-      <div className="scroll-quote__sticky">
-        <figure className="scroll-quote__figure">
-          <blockquote aria-label={quoteText}>
-            <span className="scroll-quote__visual" aria-hidden="true">
-              {Array.from(quoteText).map((character, index) => (
-                <span className={progress >= (index + 1) / quoteText.length ? 'scroll-quote__character scroll-quote__character--filled' : 'scroll-quote__character'} key={`${index}-${character}`}>
-                  {character}
-                </span>
-              ))}
-            </span>
-          </blockquote>
-          <figcaption className="scroll-quote__byline"><strong>Runa Udin</strong><span>Director, Training and Consultancy</span></figcaption>
-          <Link href="/testimonials" className="scroll-quote__link">Read testimonials <ArrowRight size={18} /></Link>
-        </figure>
-      </div>
+    <section className="mx-auto w-full max-w-5xl rounded-lg bg-white px-6 py-12 sm:px-12 sm:py-16" aria-labelledby="partner-quote-title">
+      <figure className="m-0">
+        <h2 id="partner-quote-title" className="sr-only">A note from a partner</h2>
+        <blockquote className="m-0 max-w-4xl font-[var(--font-body-serif)] text-3xl leading-tight tracking-[-.025em] text-[#171514] sm:text-4xl lg:text-5xl">
+          {quoteText}
+        </blockquote>
+        <figcaption className="mt-8 flex flex-col gap-1 font-[var(--font-heading)] text-sm text-[#171514]">
+          <strong>Runa Udin</strong>
+          <span className="text-[#4e5756]">Director, Training and Consultancy</span>
+        </figcaption>
+        <Link href="/testimonials" className="mt-6 inline-flex min-h-11 items-center gap-2 font-[var(--font-heading)] text-sm font-semibold text-[#0f6e73] underline decoration-2 underline-offset-4 hover:text-[#0b5d62]">
+          Read testimonials <ArrowRight size={18} aria-hidden="true" />
+        </Link>
+      </figure>
     </section>
   )
 }

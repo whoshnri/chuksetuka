@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useEffect, useRef, useState, useCallback } from 'react'
+import { useState } from 'react'
 
 type GalleryCarouselProps = {
   images: { src: string; alt: string }[]
@@ -9,23 +9,7 @@ type GalleryCarouselProps = {
 
 export function GalleryCarousel({ images }: GalleryCarouselProps) {
   const [current, setCurrent] = useState(0)
-  const intervalRef = useRef<ReturnType<typeof setInterval>>(null)
   const count = images.length
-
-  const startAutoplay = useCallback(() => {
-    if (intervalRef.current) clearInterval(intervalRef.current)
-    intervalRef.current = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % count)
-    }, 4000)
-  }, [count])
-
-  useEffect(() => {
-    if (count <= 1) return
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (reducedMotion.matches) return
-    startAutoplay()
-    return () => { if (intervalRef.current) clearInterval(intervalRef.current) }
-  }, [count, startAutoplay])
 
   if (count === 1) {
     return (
@@ -44,6 +28,7 @@ export function GalleryCarousel({ images }: GalleryCarouselProps) {
       {images.map((img, i) => (
         <div
           key={img.src}
+          aria-hidden={i !== current}
           className={`gallery-carousel__slide${i === current ? ' gallery-carousel__slide--active' : ''}`}
         >
           <Image
@@ -55,16 +40,15 @@ export function GalleryCarousel({ images }: GalleryCarouselProps) {
           />
         </div>
       ))}
-      <div className="gallery-carousel__dots" role="tablist" aria-label="Gallery slides">
+      <div className="gallery-carousel__dots" role="group" aria-label="Choose a gallery image">
         {images.map((_, i) => (
           <button
             key={i}
             type="button"
-            role="tab"
-            aria-selected={i === current}
-            aria-label={`Slide ${i + 1}`}
+            aria-pressed={i === current}
+            aria-label={`Show image ${i + 1} of ${count}`}
             className={`gallery-carousel__dot${i === current ? ' gallery-carousel__dot--active' : ''}`}
-            onClick={() => { setCurrent(i); startAutoplay() }}
+            onClick={() => setCurrent(i)}
           />
         ))}
       </div>

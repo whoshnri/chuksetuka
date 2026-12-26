@@ -1,10 +1,6 @@
-"use client"
-
 import Image from "next/image"
-import { motion, useReducedMotion } from "motion/react"
 
 const photos = [
-  { src: "/images/group.jpeg", alt: "Chuks with a diverse group of workshop participants" },
   { src: "/images/1771853186642.jpeg", alt: "Chuks in traditional Igbo attire" },
   { src: "/images/1762874376567.jpeg", alt: "Chuks on a cobbled street in Canterbury" },
   { src: "/images/1768920137845.jpeg", alt: "Chuks smiling on a boat" },
@@ -15,32 +11,22 @@ const photos = [
 ]
 
 export function FounderPhotoMarquee() {
-  const reducedMotion = useReducedMotion()
-
   return (
-    <section className="w-full overflow-hidden" aria-label="Photos from workshops and events">
-      <motion.div
-        className="flex w-max"
-        animate={reducedMotion ? { x: "0%" } : { x: ["0%", "-50%"] }}
-        transition={reducedMotion ? { duration: 0 } : { duration: 36, ease: "linear", repeat: Infinity }}
-      >
-        {[0, 1].map((copy) => (
-          <div className="flex flex-none" aria-hidden={copy === 1} key={copy}>
-            {photos.map((photo, index) => (
-              <figure className="relative m-0 h-[220px] w-[72vw] flex-none overflow-hidden sm:h-[280px] sm:w-[42vw] lg:h-[340px] lg:w-[25vw]" key={`${copy}-${photo.src}`}>
-                <Image
-                  src={photo.src}
-                  alt={copy === 0 ? photo.alt : ""}
-                  fill
-                  sizes="(max-width: 640px) 72vw, (max-width: 1024px) 42vw, 25vw"
-                  className="object-cover"
-                  priority={index < 2 && copy === 0}
-                />
-              </figure>
-            ))}
-          </div>
+    <section className="w-full" aria-label="Photos of Chuks">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
+        {photos.map((photo, index) => (
+          <figure className="relative m-0 aspect-[4/3] overflow-hidden rounded-md bg-[#e9e5e2]" key={photo.src}>
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              fill
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              className="object-cover"
+              priority={index < 2}
+            />
+          </figure>
         ))}
-      </motion.div>
+      </div>
     </section>
   )
 }

@@ -4,7 +4,7 @@ import { getGallery } from "@/lib/server/content"
 
 export const metadata: Metadata = {
   title: "Training & Events Gallery",
-  description: "Photos from recent DEI&B training workshops and events with organisations across the UK.",
+  description: "Photos from recent inclusion training workshops and events with organisations across the UK.",
   alternates: { canonical: "/gallery" },
 }
 

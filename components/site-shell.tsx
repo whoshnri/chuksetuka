@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight } from "./phosphor-icons"
 import type { ReactNode } from "react"
 import { MobileHeader } from "./mobile-header"
 import { NavGroup } from "./nav-group"
-import { ActionLink, SiteFooter, paperAssets } from "./site-ui"
+import { ActionLink, SiteFooter, SocialLinks, paperAssets } from "./site-ui"
 import { DesktopMenu } from "./desktop-menu"
 
 export type SitePageKey =
@@ -73,14 +73,6 @@ function NavigationLinks({ activePage, mobile = false }: { activePage: SitePageK
   )
 }
 
-function SocialLinks() {
-  return (
-    <nav aria-label="Social media" className="social-links">
-      <a href="https://www.youtube.com/@ctowithChuksandruna" target="_blank" rel="noreferrer" className="social-link" aria-label="YouTube"><Image src="/assets/youtube-mono.svg" alt="" width={16} height={16} aria-hidden="true" /></a>
-      <a href="https://www.linkedin.com/in/chuks-etuka-assoc-cipd-42591632" target="_blank" rel="noreferrer" className="social-link" aria-label="LinkedIn"><Image src="/assets/linkedin-default.svg" alt="" width={16} height={16} aria-hidden="true" /></a>
-    </nav>
-  )
-}
 
 function DesktopSidebar({ activePage }: { activePage: SitePageKey }) {
   return (
@@ -89,7 +81,7 @@ function DesktopSidebar({ activePage }: { activePage: SitePageKey }) {
         <Image src={paperAssets.logo} alt="Chuks Etuka Consulting" width={148} height={74} className="brand-image" />
       </Link>
       <div className="nav-bar-actions">
-        <ActionLink href="/book-a-call" variant="orange" className="nav-chat fancy-button">Let&apos;s chat</ActionLink>
+        <ActionLink href="/book-a-call" variant="orange" className="nav-chat fancy-button">Book a discovery call</ActionLink>
         <DesktopMenu>
           <NavigationLinks activePage={activePage} />
           <a href="mailto:info@chuksetukaconsulting.com" className="desktop-menu__email">info@chuksetukaconsulting.com</a>
@@ -104,17 +96,18 @@ export function SiteShell({ activePage, children, className }: SiteShellProps) {
   return (
     <div className="founder-site site-shell" id="top">
       <DesktopSidebar activePage={activePage} />
+      <a href="#main-content" className="skip-link">Skip to main content</a>
       <MobileHeader logoSrc={paperAssets.logo}>
         <NavigationLinks activePage={activePage} mobile />
         <div className="mobile-menu__contact">
           <Link href="/book-a-call" className="action-link action-link--orange sidebar-book-link">
-            Book a call
+            Book a discovery call
             <ArrowRight size={16} strokeWidth={1.8} aria-hidden="true" />
           </Link>
           <a href="mailto:info@chuksetukaconsulting.com" className="mobile-email">info@chuksetukaconsulting.com</a>
         </div>
       </MobileHeader>
-      <main className="site-main">
+      <main className="site-main" id="main-content" tabIndex={-1}>
         <div className={`site-page-content${className ? ` ${className}` : ""}`}>
           {children}
           <SiteFooter />

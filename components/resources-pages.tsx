@@ -12,6 +12,7 @@ import type { GalleryItem } from "@/lib/server/content"
 type ClientQuote = {
   quote: string
   copy?: string
+  termNote?: string
   name?: string
   role?: string
   logo?: string
@@ -29,14 +30,17 @@ const clientQuotes: ClientQuote[] = [
   },
   {
     quote: "The EDI training was one of the best that I have attended in all my years as a practitioner.",
+    termNote: "EDI means equality, diversity and inclusion.",
     copy: "Chuks has a vast amount of knowledge and was able to deliver this training in a way which made it relevant to the service I work in. The training was thought-provoking and powerful.",
     name: "Nicky Dean",
     role: "Senior Operations Manager, Victim Support",
   },
   {
     quote: "Asking Chuks to speak at our leadership event was just phenomenal. He was able to engage with the audience and explain his story and journey in such a personal way. We would definitely work with him again.",
-    name: "Meena Kumari (PGcert)",
-    role: "CEO, H.O.P.E Training & Consultancy (Helping Other People Everyday)",
+    name: "Meena Kumari",
+    role: "Chief Executive Officer, H.O.P.E Training & Consultancy (Helping Other People Everyday)",
+    logo: paperAssets.logoHope,
+    logoAlt: "H.O.P.E Training & Consultancy",
   },
 ]
 
@@ -51,7 +55,7 @@ const galleryImages = [
   { src: paperAssets.galleryTwo, alt: "Cover slide for the Disability Awareness training delivered at the Old Vic Theatre." },
   { src: paperAssets.galleryThree, alt: "Chuks checking in with a breakout group during the training." },
   { src: paperAssets.galleryFour, alt: "Chuks facilitating a session with staff of the Old Vic Theatre." },
-  { src: paperAssets.galleryAdvanceUk, alt: "Chuks delivering a session with EDI Champions for Advance UK." },
+  { src: paperAssets.galleryAdvanceUk, alt: "Chuks delivering a session with equality, diversity and inclusion champions for Advance UK." },
 ]
 
 export function TestimonialsPage() {
@@ -64,6 +68,7 @@ export function TestimonialsPage() {
             <div className="testimonial-editorial__accent" aria-hidden="true" />
             <div className="testimonial-editorial__body">
               <blockquote className="testimonial-editorial__quote">&ldquo;{item.quote}&rdquo;</blockquote>
+              {item.termNote && <p className="testimonial-editorial__detail">{item.termNote}</p>}
               {item.copy && <p className="testimonial-editorial__detail">{item.copy}</p>}
               {(item.name || item.role || item.logo) && (
                 <footer className="testimonial-editorial__footer">
@@ -74,7 +79,13 @@ export function TestimonialsPage() {
                     </div>
                   )}
                   {item.logo && (
-                    <Image src={item.logo} alt={item.logoAlt || ""} width={120} height={48} className="testimonial-editorial__logo" />
+                    <Image
+                      src={item.logo}
+                      alt={item.logoAlt || ""}
+                      width={180}
+                      height={120}
+                      className="testimonial-editorial__logo"
+                    />
                   )}
                 </footer>
               )}
@@ -134,7 +145,7 @@ export function GalleryPage({ cmsGallery }: { cmsGallery?: GalleryItem[] | null 
 export function FAQPage() {
   return (
     <SiteShell activePage="faq" className="faq-page">
-      <PageIntro eyebrow="Frequently asked questions" title="Clear answers. Practical next steps." description="A few common questions about DEI&B training, consultancy, accessibility and working together." />
+      <PageIntro eyebrow="Frequently asked questions" title="Clear answers. Practical next steps." description="A few common questions about inclusion training, consultancy, accessibility and working together." />
       <div className="faq-groups">
         {faqGroups.map((group) => (
           <section className="faq-category" key={group.title}>

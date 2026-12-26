@@ -37,7 +37,7 @@ export function FooterNewsletter() {
         return
       }
       storeNewsletterSubscriptionCookie()
-      setMessage('Thanks for subscribing. Please check your inbox for updates.')
+      setMessage('Thanks for signing up. Please check your inbox for a confirmation email to complete your subscription.')
       setEmail('')
       formElement.reset()
     } catch {

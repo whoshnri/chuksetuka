@@ -33,6 +33,19 @@ export const paperAssets = {
   logoAdvanceUk: "/assets/logo-advance-uk.jpg",
 }
 
+export function SocialLinks({ className = "" }: { className?: string } = {}) {
+  return (
+    <div role="group" aria-label="Social media" className={`social-links${className ? ` ${className}` : ""}`}>
+      <a href="https://www.youtube.com/@ctowithChuksandruna" target="_blank" rel="noreferrer" className="social-link" aria-label="YouTube (opens in a new tab)">
+        <Image src="/assets/youtube-mono.svg" alt="" width={16} height={16} aria-hidden="true" />
+      </a>
+      <a href="https://www.linkedin.com/in/chuks-etuka-assoc-cipd-42591632" target="_blank" rel="noreferrer" className="social-link" aria-label="LinkedIn (opens in a new tab)">
+        <Image src="/assets/linkedin-default.svg" alt="" width={16} height={16} aria-hidden="true" />
+      </a>
+    </div>
+  )
+}
+
 type PageIntroProps = {
   eyebrow?: string
   title: string
@@ -82,7 +95,7 @@ export function ActionLink({
 export function PageCta({
   title,
   description,
-  primaryLabel = "Book a call",
+  primaryLabel = "Book a discovery call",
   primaryHref = "/book-a-call",
   className = "",
 }: {
@@ -112,8 +125,12 @@ export function SiteFooter() {
       <div className="site-footer__main">
         <nav aria-label="Explore">
           <span className="site-footer__label">Explore</span>
-          <Link href="/about">About Chuks</Link>
+          <Link href="/founder">About Chuks</Link>
+          <Link href="/about">What We Do</Link>
           <Link href="/services">Services</Link>
+          <Link href="/testimonials">Testimonials</Link>
+          <Link href="/masterclass">Masterclass</Link>
+          <Link href="/pulse-check">Pulse Check</Link>
           <Link href="/blogs">Blogs</Link>
         </nav>
         <div className="site-footer__brand-group">
@@ -124,9 +141,9 @@ export function SiteFooter() {
         </div>
         <nav aria-label="Connect">
           <span className="site-footer__label">Connect</span>
-          <Link href="/book-a-call">Book a call</Link>
+          <Link href="/book-a-call">Book a discovery call</Link>
           <Link href="/contact">Contact</Link>
-          <Link href="/faqs">FAQs</Link>
+          <Link href="/faqs">Frequently asked questions</Link>
         </nav>
       </div>
       <div className="site-footer__bottom">
