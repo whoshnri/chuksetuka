@@ -1,9 +1,9 @@
 import Image from "next/image"
-import { ActionLink } from "./site-ui"
+import { ActionLink, paperAssets } from "./site-ui"
 
 const images = [
   { src: "/assets/tedx-chuks.jpg", alt: "Chuks at TEDx Trafford" },
-  { src: "/images/1771853186642.jpeg", alt: "Chuks in traditional Igbo attire", fit: "object-top" },
+  { src: paperAssets.serviceKeynote, alt: "Chuks speaking to a conference audience", fit: "object-top" },
   { src: "/assets/gallery-two.jpg", alt: "Chuks at a workshop session" },
   { src: "/assets/founder-audience.jpg", alt: "Chuks speaking to an audience", fit: "object-top" },
 ]
@@ -19,7 +19,7 @@ export function HomeMasterclassFeature() {
         ))}
       </div>
       <div className="flex flex-col items-start justify-center gap-4 px-6 py-8 sm:px-10 sm:py-12">
-        <h2 id="home-masterclass-title" className="m-0 max-w-[16ch] font-[var(--font-heading)] text-3xl font-semibold leading-tight tracking-[-.03em] text-white sm:text-4xl">
+        <h2 id="home-masterclass-title" className="m-0 max-w-[16ch] font-[var(--font-heading)] text-3xl font-bold leading-tight tracking-[-.03em] !text-white sm:text-4xl">
           Stop panicking about saying the wrong thing.
         </h2>
         <p className="m-0 max-w-[40ch] text-lg font-semibold leading-snug text-white">

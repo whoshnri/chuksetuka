@@ -60,7 +60,7 @@ const questions = [
     category: "Accessibility & Everyday Experience",
     question: "How accessible is your workplace, physically, digitally and culturally?",
     options: [
-      "We haven't really assessed it",
+      "We haven't assessed it",
       "We respond when someone identifies a barrier",
       "We have made a number of improvements",
       "Accessibility is considered proactively when we design spaces, systems and processes",
@@ -142,7 +142,7 @@ const scoreBands = [
     nextSteps: [
       "Measure: Collect information about your workforce and employee experience to understand where inequalities exist.",
       "Embed: Build inclusion into recruitment, leadership, policies and decision-making.",
-      "Review: Don't just introduce initiatives. Check whether they actually make a difference.",
+      "Review: Don't just introduce initiatives. Check whether they make a difference.",
     ],
   },
   {
@@ -195,7 +195,7 @@ type CategoryScore = { category: string; score: number; total: number };
 const opportunityDetails: Record<string, string> = {
   "Leadership & Culture": "Look at how inclusion is discussed in leadership and whether people trust the process for raising concerns.",
   "Recruitment & Progression": "Review recruitment and progression outcomes across different employee groups, then address barriers where disparities appear.",
-  "Accessibility & Everyday Experience": "You may benefit from taking a closer look at how accessible your physical spaces, digital systems, policies and everyday processes really are.",
+  "Accessibility & Everyday Experience": "Review the accessibility of your physical spaces, digital systems, policies and everyday processes.",
   "Psychological Safety": "Explore whether employees can challenge unfairness and have honest, constructive conversations when something goes wrong.",
   "Going from intention to action": "Identify the barriers people face, involve them in the response, and check whether changes resolve the root cause.",
 };

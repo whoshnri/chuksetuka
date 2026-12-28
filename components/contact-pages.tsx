@@ -52,7 +52,7 @@ export function ContactPage() {
     <SiteShell activePage="contact" className="contact-page cx-page">
       <header className="mx-auto flex w-full max-w-3xl flex-col items-center gap-4 text-center">
         <h1 className="m-0 max-w-[18ch] font-[var(--font-heading)] text-4xl font-bold leading-[1.05] tracking-[-.04em] sm:text-5xl lg:text-6xl">Tell me what you’re working on.</h1>
-        <p className="m-0 max-w-2xl text-base leading-7 text-[#555d5c] sm:text-lg">Share a little about your organisation and the change you want to make. I’ll be in touch to talk through the next step.</p>
+        <p className="m-0 max-w-2xl text-base leading-7 text-[#555d5c] sm:text-lg">Describe your organisation and the change you want to make. I’ll be in touch to discuss next steps.</p>
         <p className="m-0 text-sm leading-6 text-[#555d5c]">Prefer a conversation? <Link className="font-semibold text-[#0f6e73] underline decoration-2 underline-offset-4 hover:text-[#0b5d62]" href="/book-a-call">Book a free 30-minute discovery call</Link>.</p>
       </header>
 

@@ -31,13 +31,13 @@ function AboutCopy() {
   return (
     <div className="about-copy !mx-auto !max-w-4xl">
       <p>
-        Backed by lived experience and led with strategic know-how, I’m not just here to challenge bias, I am here to reshape the systems that let it thrive in the first place. Together, we can build the confidence, culture, and community that makes equity more than just a nice word on the wall.
+        Backed by lived experience and led with strategic know-how, I’m not just here to challenge bias, I am here to reshape the systems that let it thrive in the first place. Together, we can build the confidence, culture and community that put equity into practice.
       </p>
       <p>
         Whether you’re a startup taking its first steps towards inclusion or a seasoned changemaker looking to go deeper, let me walk with you with curiosity, compassion, and the occasional well-timed “have you really thought about that?”
       </p>
       <p>
-        Because at the end of the day, inclusion isn’t about perfection, it’s about progress (and a little humour never hurts either).
+        Inclusion isn’t about perfection; it’s about progress, and a little humour never hurts either.
       </p>
     </div>
   )

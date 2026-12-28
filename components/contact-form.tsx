@@ -59,7 +59,7 @@ export function ContactForm() {
         <Field className="sm:!col-span-2">
           <FieldLabel className="!font-sans !text-sm !font-semibold" htmlFor="contact-message">How can I help? <span aria-hidden="true">*</span></FieldLabel>
           <Textarea className="!min-h-36 !rounded-md !border-[#cfd6d5] !bg-white !px-4 !py-3 focus-visible:!border-[#17686c] focus-visible:!ring-[#17686c]/25" id="contact-message" name="message" rows={5} maxLength={5000} required />
-          <FieldDescription>Share a little about what you’re looking for and any helpful context.</FieldDescription>
+          <FieldDescription>Share what you’re looking for and any helpful context.</FieldDescription>
         </Field>
       </FieldGroup>
       <Button type="submit" size="lg" disabled={sending || submitted} className="contact-form__submit !rounded-md !bg-[#e9611b] !text-white hover:!bg-[#ca4d10]">{sending ? "Sending…" : submitted ? "Message sent" : "Send message"}</Button>

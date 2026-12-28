@@ -242,8 +242,7 @@ export async function HomePage() {
             sectors.
           </p>
           <p>
-            I’ve been around the block (and probably redesigned a few
-            ramps while I was at it). As a proud Black man living with a
+            I’ve been around the block. As a proud Black man living with a
             disability, I do not get to "opt out" of conversations about race,
             inclusion or accessibility. My very existence is the conversation.
           </p>
