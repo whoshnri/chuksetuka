@@ -13232,3 +13232,132 @@ body,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Better Together: how Chuks works with others (About page section + homepage teaser). */
+.better-together {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 64px;
+}
+
+.better-together__head {
+  position: sticky;
+  top: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.better-together__head h2 {
+  margin: 0;
+  color: #0a0a0a;
+  font-size: 48px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.better-together__copy {
+  display: flex;
+  max-width: 68ch;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.better-together__copy p {
+  margin: 0;
+  color: #3a3f40;
+  font-size: 17px;
+  line-height: 28px;
+}
+
+.better-together__copy .better-together__callout {
+  margin-top: 8px;
+  padding: 24px 28px;
+  border-radius: var(--radius-lg);
+  background: #0f6e73;
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.better-together__copy .better-together__closing {
+  padding-left: 20px;
+  border-left: 3px solid #ea7f2e;
+  color: #0a0a0a;
+  font-style: italic;
+}
+
+.better-together-teaser {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 48px;
+  padding: 40px 48px;
+  border: 1px solid #eaeaea;
+  border-radius: var(--radius-lg);
+  background: #ffffff;
+}
+
+.better-together-teaser > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.better-together-teaser h2 {
+  margin: 0;
+  color: #0a0a0a;
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.better-together-teaser__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.better-together-teaser__copy p {
+  margin: 0;
+  color: #3a3f40;
+  font-size: 17px;
+  line-height: 28px;
+}
+
+@media (max-width: 980px) {
+  .better-together,
+  .better-together-teaser {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .better-together__head {
+    position: static;
+  }
+
+  .better-together__head h2 {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .better-together-teaser {
+    padding: 28px 22px;
+  }
+
+  .better-together__head h2,
+  .better-together-teaser h2 {
+    font-size: 30px;
+  }
+
+  .better-together__copy .better-together__callout {
+    padding: 20px 22px;
+    font-size: 19px;
+  }
+}

@@ -237,14 +237,18 @@ export async function HomePage() {
         <div className="split-section__copy">
           <h2>Lived experience, turned into structural change.</h2>
           <p>
-            Hi, I’m Chuks Etuka. I am a diversity, equity, inclusion and belonging leader, speaker, and strategist with 20+ years under
-            my belt working across social justice, charity, public and private
-            sectors.
+            Hi, I’m Chuks Etuka, a Diversity, Equity, Inclusion and Belonging
+            leader, speaker and strategist with over 20 years of experience
+            across social justice, the charity sector, and the public and
+            private sectors.
           </p>
           <p>
-            I’ve been around the block. As a proud Black man living with a
-            disability, I do not get to "opt out" of conversations about race,
-            inclusion or accessibility. My very existence is the conversation.
+            I have been around the block, and I have lived the realities I
+            speak about. As a proud Black British Nigerian man who has called
+            both countries home and lives with a disability, conversations about
+            race, inclusion and accessibility aren’t optional for me. They are
+            personal, they are lived and they are part of who I am. In many
+            ways, my very existence is the conversation.
           </p>
           <Link href="/founder" className="text-link">
             More about Chuks <ArrowRight size={16} aria-hidden="true" />
@@ -258,6 +262,27 @@ export async function HomePage() {
             sizes="(max-width: 980px) 100vw, 480px"
           />
         </figure>
+      </section>
+
+      <section
+        className="better-together-teaser"
+        aria-labelledby="better-together-teaser-title"
+      >
+        <div>
+          <p className="eyebrow">Better together</p>
+          <h2 id="better-together-teaser-title">Inclusion takes many people.</h2>
+        </div>
+        <div className="better-together-teaser__copy">
+          <p>
+            Although you may see me as &lsquo;the face&rsquo; of Chuks Etuka
+            Consulting, there may well be others involved in delivering work for
+            you. One individual to liaise with, drawing on others as required,
+            all focused on helping you achieve greater inclusion.
+          </p>
+          <Link href="/about#better-together" className="text-link">
+            How I work with others <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
       </section>
 
       <section className="pulse-promo pulse-promo--featured">
@@ -363,10 +388,6 @@ const homeFaqs: [string, string][] = [
     "Absolutely. Effective inclusion training should reflect your context, challenges and objectives, not arrive in a generic PowerPoint wearing a different logo.",
   ],
   [
-    "How much does it cost?",
-    "It depends on the service, format and level of support needed. If you're working with a limited budget, tell us. We can discuss your priorities and find a proportionate starting point.",
-  ],
-  [
     "How do we get started?",
     "Book a free 30-minute discovery call. We'll explore your priorities and work out the right next step together, no commitment required.",
   ],
@@ -418,6 +439,76 @@ export function AboutPage() {
           </ActionLink>
         </div>
         <AboutImageCarousel images={aboutImages} />
+      </section>
+
+      <section
+        className="better-together"
+        id="better-together"
+        aria-labelledby="better-together-title"
+      >
+        <div className="better-together__head">
+          <p className="eyebrow">How I work with others</p>
+          <h2 id="better-together-title">
+            Better Together: Inclusion takes many people
+          </h2>
+        </div>
+        <div className="better-together__copy">
+          <p>
+            I don&rsquo;t think anyone can claim to know it all about any
+            subject. If there is, they are either lying or they may benefit from
+            being taken down a peg or two!{" "}
+            <span role="img" aria-label="laughing">
+              😂
+            </span>
+          </p>
+          <p>
+            There are many talented individuals out there, and I think the key
+            is pulling together the most appropriate group of people to achieve
+            the desired outcome. So, although you may see me as &lsquo;the
+            face&rsquo; of Chuks Etuka Consulting, there may well be others
+            involved in delivering work for you.
+          </p>
+          <p>
+            I like to work collaboratively with my clients, and with you,
+            central to everything I do, I assemble and will draw in other
+            individuals as appropriate, from a wide range of backgrounds and
+            areas of specialism. These may include other HR and DEI&amp;B
+            professionals with particular areas of specialism, coaches, mental
+            health professionals, people to test and advise on the
+            accessibility of products and services, and others with a wide
+            variety of lived experience.
+          </p>
+          <p>
+            I don&rsquo;t think there is one type of person or skill set which
+            will meet all requirements around inclusion. There will often be
+            several areas requiring attention, you may require a &lsquo;big
+            picture&rsquo; person, someone with a particular area of expertise,
+            someone to &lsquo;hold a mirror up&rsquo; and challenge current
+            practice and assumptions, or a combination of these.
+          </p>
+          <p>
+            So, whether I am working with you to develop strategy; examine
+            current recruitment processes; deliver training; test accessibility
+            of products and services; address issues relating to overall
+            organisational culture; or other areas, I am likely to know
+            individuals with relevant skills and experience who can add value
+            and like &ldquo;the Avengers&rdquo; assemble an appropriate team.
+          </p>
+          <p>
+            So, you have access to a range of views and areas of expertise,
+            co-ordinated through one individual. I would ensure that we all work
+            together to achieve your objectives.
+          </p>
+          <p className="better-together__callout">
+            One individual to liaise with, drawing on others as required, all
+            focused on helping you achieve greater inclusion.
+          </p>
+          <p className="better-together__closing">
+            As they say, it takes a village to raise a child...and perhaps a
+            village plus an effective DEI&amp;B strategy to achieve true
+            inclusion!
+          </p>
+        </div>
       </section>
 
       <section className="about-services">
@@ -815,17 +906,10 @@ export function MasterclassPage() {
 
       <section className="investment-card">
         <div>
-          <span className="investment-card__coin" aria-hidden="true">
-            🪙
-          </span>
-          <h2>From £1,800</h2>
+          <h2>Bring the masterclass to your team.</h2>
           <p>
-            Depending on group size, delivery format and whether it is a half or
-            full day session.
-          </p>
-          <p>
-            Significantly cheaper than a discrimination claim, or losing
-            brilliant staff.
+            Every session is shaped around your organisation, your people and
+            where you are on your inclusion journey.
           </p>
           <ActionLink href="/book-a-call" variant="orange">
             Book a discovery call

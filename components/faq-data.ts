@@ -68,12 +68,8 @@ export const faqGroups: FAQGroup[] = [
     ],
   },
   {
-    title: "Costs, next steps & measuring progress",
+    title: "Next steps & measuring progress",
     items: [
-      {
-        question: "How much does inclusion consultancy or training cost?",
-        answer: "The cost depends on the service, preparation required, delivery format, project complexity and level of support needed. Chuks Etuka Consulting offers different services and can discuss an approach that reflects your organisation's objectives and budget. If you're working with a limited budget, tell me. We can discuss your priorities and whether a proportionate starting point is possible. Meaningful inclusion shouldn't begin with a financial panic attack!",
-      },
       {
         question: "How do we get started with Chuks Etuka Consulting?",
         answer: "The first step is to get in touch and tell us about your organisation and what you're hoping to achieve. We can discuss your challenges, objectives, timescales and the type of support that may be most useful. Depending on your needs, the next step could be a training session, accessibility audit, inclusion strategy review, Equality Impact Assessment or a more detailed diagnostic. You don't need to arrive with all the answers. That's part of what the conversation is for. Not sure where to start? Ask about a free 30-minute discovery call, subject to availability. It's an opportunity to explore your priorities and consider suitable next steps before committing to a larger piece of work.",
